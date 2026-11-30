@@ -148,7 +148,7 @@ latexmk -xelatex Yat-CAShed.tex   # 推荐：自动多遍 + 交叉引用
 # 无 latexmk 时：xelatex Yat-CAShed.tex 执行两遍
 ```
 
-产物：`report/paper/Yat-CAShed.pdf`（约 26 页）。
+产物：`report/paper/Yat-CAShed.pdf`（约 27 页）。
 章节文件与主文件同目录平铺（`chapter1-intro.tex` … `chapter7-difficulties.tex`），
 主文件通过 `\input{<文件名>}` 引用。
 
