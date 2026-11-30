@@ -85,6 +85,7 @@
 - [完善任务验收](COMPLETION_TASKS.md)
 - [结题材料清单](结题材料清单.md)
 - [演示视频清单](演示视频清单.md)
+- [答辩PPT大纲](答辩PPT大纲.md)
 - [五种子复核结果](validation/2026-10-24/SUMMARY.md)
 
 - [实验导出可靠性验收](EXPORT_RELIABILITY_2026-10-28.md)
