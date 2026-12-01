@@ -6,6 +6,9 @@
 
 # --- 通用构建产物 / 临时文件 ---
 *.log
+# 例外：数字一致性门禁要逐条读取这份串口日志（4 KB，30 次测量中的一次），
+# 它被 *.log 挡住后，本地 `make verify-all` 通过、CI 干净克隆却必然失败。
+!docs/validation/2026-11-13/kernel/repeat-routeA/none-sleep200/run-1.log
 *.tmp
 *.temp
 *.swp

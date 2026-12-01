@@ -1,0 +1,112 @@
+=== CFS vs Yat-CASched 对比 ===
+内核:     /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/arch/x86/boot/bzImage
+负载:     tasks=8 iters=2000000 cpu=0 cpus=4 affinity=none sleep_us=200
+
+🔧 编译 yat_bench ...
+✅ initramfs: /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/yat_test_scripts/results/build/compare_initramfs.cpio.gz
+
+▶ 运行 QEMU: policy=cfs（smp=4，超时 300s）...
+  ── A6 计数器 (policy=cfs) ──
+     balance_runs      1
+     balance_skips     0
+     balance_noop      6
+     jobs_placed       0
+     jobs_nocore       0
+     history_records   0
+     accel_inserts     0
+     accel_dup         0
+     select_calls      0
+     select_not_ttwu   0
+     select_nojob      0
+     select_sticky_idle 0
+     select_sticky_intv 0
+     select_nocore     0
+     select_decided    0
+     enq_calls         0
+     enq_cpus_allowed  0
+     ttwu_state_bail   0
+     ttwu_runnable     0
+     ttwu_wakelist     0
+     ttwu_ok           0
+     pick_calls        7
+     pick_null_desync  0
+     deq_calls         0
+     deq_sleep         0
+     place_hit         0
+     place_miss        0
+     place_pending     0
+     nr_cpu_ids        4
+  ⚠️  jobs_placed=0：AJLR 未完成任何作业放置。
+      原因：select_task_rq_yat_casched() **一次都没被调用**。
+      已入队 0 次，累计 nr_cpus_allowed=0
+      （平均每个任务可运行的 CPU 数 = 后者/前者）
+      ⇒ 平均 > 1：包装层条件满足，说明 select_task_rq 未被调用是
+        别的原因（如任务始终 on_cpu、走 ttwu wakelist 快路径）。
+  ── A8 placements (policy=cfs) ──
+     job_id	pid	prio	assigned	actual	verdict
+     
+     summary: ok=0 denied=0 pending=0
+▶ 运行 QEMU: policy=yat（smp=4，超时 300s）...
+  ── A6 计数器 (policy=yat) ──
+     balance_runs      9
+     balance_skips     0
+     balance_noop      621
+     jobs_placed       172
+     jobs_nocore       0
+     history_records   824
+     accel_inserts     31
+     accel_dup         141
+     select_calls      467
+     select_not_ttwu   0
+     select_nojob      0
+     select_sticky_idle 295
+     select_sticky_intv 0
+     select_nocore     0
+     select_decided    172
+     enq_calls         475
+     enq_cpus_allowed  1900
+     ttwu_state_bail   0
+     ttwu_runnable     0
+     ttwu_wakelist     0
+     ttwu_ok           512
+     pick_calls        932
+     pick_null_desync  0
+     deq_calls         475
+     deq_sleep         475
+     place_hit         906
+     place_miss        0
+     place_pending     18
+     nr_cpu_ids        4
+  ── AJLR 接管率 (policy=yat) ──
+     命中 assigned_cpu: 906  否决: 0  未决策: 18  合计: 924
+     命中率: 98%（pick 时按 assigned_cpu 与运行核比对）
+  ── A8 placements (policy=yat) ──
+     job_id	pid	prio	assigned	actual	verdict
+     
+     summary: ok=0 denied=0 pending=0
+
+==========================================
+ 配对对比结果
+==========================================
+ 指标         cfs              yat             
+ sum_wall_ns    1460006170       2645705920      
+ min_wall_ns    143893620        241451150       
+ max_wall_ns    233182370        478008800       
+ vol_ctx        472              467             
+ invol_ctx      133              80              
+------------------------------------------
+ sum_wall 比 (yat/cfs): 1.8121   （<1 表示 Yat 更快）
+ min_wall 比 (yat/cfs): 1.6780
+ max_wall 比 (yat/cfs): 2.0499
+ 上下文切换差 (yat-cfs): vol=-5  invol=-53
+------------------------------------------
+ 本轮负载: affinity=none sleep_us=200
+ ✅ 这组负载满足 A8 的前提（可跨核 + 有唤醒），
+    placements 的 ok/denied 才是 AJLR 真实接管率的证据。
+------------------------------------------
+ CSV: /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/yat_test_scripts/results/cfs_vs_yat.csv
+ 日志: /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/yat_test_scripts/results/qemu_cfs.log  /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/yat_test_scripts/results/qemu_yat.log
+
+注意：TCG 模拟下单次测量噪声较大，结论请以多次重复的中位数/分布为准，
+      不要用单次 sum_wall 的小幅差异当作算法结论。
+==========================================

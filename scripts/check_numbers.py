@@ -97,7 +97,14 @@ for v in (hist["none-sleep200"][0], main["none-sleep200"][0]):
 need(tex6, "-9.5\\%", "chapter6 Route A 变化")
 
 # ---------------------------------------------------------------- 计数器
-log = read(MAIN + "/none-sleep200/run-1.log")
+_log_path = MAIN + "/none-sleep200/run-1.log"
+if not os.path.exists(_log_path):
+    sys.stderr.write(
+        "缺少 %s。\n"
+        该文件被 .gitignore 的 *.log 规则忽略时，本地会通过、CI 干净克隆必然失败；\n"
+        "请在 .gitignore 里为它单独写一条 ! 放行规则并用 git add 重新纳入。\n" % _log_path)
+    sys.exit(2)
+log = read(_log_path)
 counters = {}
 for line in log.splitlines():
     m = re.match(r"\s+([a-z_0-9]+)\s+(\d+)\s*$", line)
