@@ -22,6 +22,7 @@ import io
 import os
 import re
 import statistics as st
+import subprocess
 import sys
 
 ROOT = __file__.rsplit("/scripts/", 1)[0]
@@ -103,6 +104,20 @@ if not os.path.exists(_log_path):
         "缺少 %s。该文件被 .gitignore 的 *.log 规则忽略时，"
         "本地会通过、CI 干净克隆必然失败；请在 .gitignore 里为它单独写一条 "
         "! 放行规则并用 git add 重新纳入。\n" % _log_path
+    )
+    sys.exit(2)
+# 本地文件存在、却没被 git 跟踪时，CI 的干净克隆必然失败——本地先拦住。
+try:
+    _tracked = subprocess.run(
+        ["git", "ls-files", "--error-unmatch", _log_path],
+        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    ).returncode == 0
+except Exception:
+    _tracked = True  # 没有 git 命令时不做此判断
+if not _tracked and os.path.exists(_log_path):
+    sys.stderr.write(
+        "%s 存在但未纳入版本库（是否被 .gitignore 挡住？）。\n"
+        "CI 在干净克隆里会缺少它，请补一条 ! 放行规则并 git add -f。\n" % _log_path
     )
     sys.exit(2)
 log = read(_log_path)
