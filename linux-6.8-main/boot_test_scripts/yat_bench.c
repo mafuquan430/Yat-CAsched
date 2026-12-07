@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * yat_bench.c —— CFS vs Yat_CASched 同一负载对比基准（guest 侧）
+ * yat_bench.c —— CFS vs Yat-CASched 同一负载对比基准（guest 侧）
  *
  * 设计目标（对应 ROADMAP A7）：
  *   用**完全相同的计算量**在两种调度策略下跑一遍，输出一行 CSV，

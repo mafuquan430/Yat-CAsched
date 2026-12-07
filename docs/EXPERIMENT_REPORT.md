@@ -1,4 +1,4 @@
-# Yat-CAShed 模拟器实验报告
+# Yat-CASched 模拟器实验报告
 
 > 本文档记录 `simulator/` 中 **WFD vs CacheAware_v2** 对比实验的完整设计、原始结果、统计分析与有效性讨论，供论文/答辩引用与后续复现。
 >

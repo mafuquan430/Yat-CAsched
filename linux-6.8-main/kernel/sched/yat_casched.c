@@ -1,5 +1,5 @@
 /*
- * Yat-CAShed - AJLR层级化DAG调度器 (Decision Final Version)
+ * Yat-CASched - AJLR层级化DAG调度器 (Decision Final Version)
  *
  * 基于AJLR (Allocation of parallel Jobs based on Learned cache Recency)思想的
  * 层级化调度器实现：
@@ -38,7 +38,7 @@
  *
  * CREATE_TRACE_POINTS 必须恰好出现在**一个** .c 文件里，且要在
  * include 之前定义，否则 <trace/define_trace.h> 会为每个 TRACE_EVENT
- * 生成重复定义。这里就是 Yat_CASched 的唯一实例化点。
+ * 生成重复定义。这里就是 Yat-CASched 的唯一实例化点。
  */
 #define CREATE_TRACE_POINTS
 #include <trace/events/yat_casched.h>
@@ -1657,7 +1657,7 @@ static void yat_global_init_once(void)
 }
 
 /*
- * 初始化 Yat-CAShed 运行队列 - AJLR 版本
+ * 初始化 Yat-CASched 运行队列 - AJLR 版本
  *
  * 本函数被 sched_init() 按 possible CPU 调用，所以必须区分：
  *   - 每 CPU 私有状态（tasks/nr_running/active_dags/...）：每次都初始化；
@@ -1689,7 +1689,7 @@ void init_yat_casched_rq(struct yat_casched_rq *rq)
 }
 
 /*
- * 检查任务是否属于Yat-CAShed调度类
+ * 检查任务是否属于Yat-CASched调度类
  */
 bool yat_casched_prio(struct task_struct *p)
 {
@@ -1915,7 +1915,7 @@ void enqueue_task_yat_casched(struct rq *rq, struct task_struct *p, int flags)
     YAT_STAT_ADD(enq_cpus_allowed_sum, p->nr_cpus_allowed);
 
     /*
-     * 初始化任务的 Yat-CAShed 实体。
+     * 初始化任务的 Yat-CASched 实体。
      *
      * **不要在这里把 p->yat_casched.job 置 NULL。**
      * dequeue_task_yat_casched() 用 list_del_init() 退出 run_list，因此
@@ -2301,7 +2301,7 @@ struct task_struct *pick_task_yat_casched(struct rq *rq)
 
 void switched_to_yat_casched(struct rq *rq, struct task_struct *task)
 {
-    /* 任务切换到Yat-CAShed调度类时的处理 */
+    /* 任务切换到Yat-CASched调度类时的处理 */
 }
 
 void prio_changed_yat_casched(struct rq *rq, struct task_struct *task, int oldprio)
@@ -2369,7 +2369,7 @@ static void task_dead_yat_casched(struct task_struct *p)
 }
 
 /*
- * Yat-CAShed调度类定义
+ * Yat-CASched调度类定义
  */
 DEFINE_SCHED_CLASS(yat_casched) = {
     //.next_in_same_domain = NULL, // 根据内核版本决定是否需要

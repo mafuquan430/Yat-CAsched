@@ -1,7 +1,7 @@
 # 目录结构与文件职责
 
 ```text
-Yat-CAShed/
+Yat-CASched/
 ├── README.md                    # 顶层项目说明与快速开始
 ├── Makefile                     # 顶层编排入口（check/docs-check/simulator/report/...）
 ├── LICENSE                      # 分模块许可说明
@@ -29,17 +29,17 @@ Yat-CAShed/
 │   ├── DIRECTORY.md             #   本文件
 │   └── archive/                 #   归档区（历史实现文档，非事实来源）
 │       ├── README.md            #     归档政策与历史版本关系
-│       ├── Yat-CAShed-初赛版实现文档.md
-│       └── Yat-CAShed-决赛版实现文档.md
+│       ├── Yat-CASched-初赛版实现文档.md
+│       └── Yat-CASched-决赛版实现文档.md
 │
 ├── scripts/
 │   ├── check_repo.sh            # 仓库健康检查（冲突标记/空文件/关键文件）
 │   ├── check_symbols.sh         # 内核头文件声明 vs 实现定义一致性
 │   ├── check_docs.py            # Markdown 相对链接有效性检查
-│   ├── check_names.py           # 项目名拼写一致性检查（规范名 Yat-CAShed）
+│   ├── check_names.py           # 项目名拼写一致性检查（规范名 Yat-CASched）
 │   └── normalize_eol.py         # 历史文件行尾归一化工具
 │
-├── linux-6.8-main/              # Linux 6.8 内核源码 + Yat-CAShed 调度类
+├── linux-6.8-main/              # Linux 6.8 内核源码 + Yat-CASched 调度类
 │   ├── kernel/sched/yat_casched.c         # 调度器核心（AJLR，路线 A）
 │   ├── include/linux/sched/yat_casched.h  # 数据结构与接口声明
 │   ├── yat_casched优化记录.md              # 迭代优化记录
@@ -87,11 +87,11 @@ Yat-CAShed/
 │
 ├── report/                      # 论文、报告与参考资料
     ├── paper/                   # 毕业设计 LaTeX 源码（章节文件与主文件平铺）
-    │   ├── Yat-CAShed.tex       # 主文件（\input 扁平文件名）
+    │   ├── Yat-CASched.tex       # 主文件（\input 扁平文件名）
     │   ├── cover.tex / abstract.tex / navigation.tex / references.tex
     │   ├── chapters/ch1-intro.tex … ch7-outlook.tex
-    │   ├── Yat-CAShed.pdf       # make report 产物（不纳入版本控制）
-    │   ├── yat_CAsched.pdf      # 历史成品（留档）
+    │   ├── Yat-CASched.pdf       # make report 产物（不纳入版本控制）
+    │   ├── yat_casched.pdf      # 历史成品（留档）
     │   └── img/SYSULogo.png
     ├── prompt_md/               # 分析笔记（ajlr_paper_analysis / plan / test1）
     └── *.pdf / *.pptx / *.docx / *.txt   # 参考论文与早期材料

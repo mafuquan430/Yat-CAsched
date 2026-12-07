@@ -197,10 +197,10 @@ void put_prev_task_yat_casched(struct rq *rq,
 \begin{code}
 # kernel/sched/Kconfig
 config SCHED_CLASS_YAT_CASCHED
-    bool "Yat_Casched scheduling class"
+    bool "Yat-CASched scheduling class"
     default y
     help
-      启用Yat_Casched调度类。该调度器通过优先保持任务在
+      启用Yat-CASched调度类。该调度器通过优先保持任务在
       上次使用的CPU上运行来提供CPU亲和性优化。
 \end{code}
 
@@ -224,7 +224,7 @@ param.sched_priority = 0;  // 非实时调度器，优先级为0
 
 int ret = sched_setscheduler(pid, SCHED_YAT_CASCHED, &param);
 if (ret == 0) {
-    printf("Successfully set Yat_Casched policy\n");
+    printf("Successfully set Yat-CASched policy\n");
 }
 \end{code}
 
@@ -249,7 +249,7 @@ if (ret == 0) {
 # 启用Yat-CASched调度器
 make menuconfig
 # 选择：Processor type and features -> 
-#       Yat_Casched scheduling class
+#       Yat-CASched scheduling class
 \end{code}
 
 \textbf{2. 编译验证}

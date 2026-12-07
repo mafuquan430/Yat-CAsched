@@ -4588,7 +4588,7 @@ static void __sched_fork(unsigned long clone_flags, struct task_struct *p)
 	p->rt.on_list		= 0;
 
 #ifdef CONFIG_SCHED_CLASS_YAT_CASCHED
-	/* Initialize Yat-CAShed scheduling entity */
+	/* Initialize Yat-CASched scheduling entity */
 	INIT_LIST_HEAD(&p->yat_casched.run_list);
 	p->yat_casched.vruntime = 0;
 	p->yat_casched.slice = 0;
@@ -10004,16 +10004,16 @@ void __init sched_init(void)
 	/* Make sure the linker didn't screw up */
 #ifdef CONFIG_SCHED_CLASS_YAT_CASCHED
 	/*
-	 * The Yat_CASched class is injected into SCHED_DATA between fair and
+	 * The Yat-CASched class is injected into SCHED_DATA between fair and
 	 * idle. If that placement is ever broken the class priority order
 	 * silently inverts, and the resulting symptoms (tasks never running,
 	 * or idle losing to a normal task) are extremely hard to trace back
 	 * to the linker script. Fail loudly, naming the offending neighbour.
 	 */
 	if (unlikely(&yat_casched_sched_class != &fair_sched_class + 1))
-		panic("sched: Yat_CASched sched_class must directly FOLLOW fair_sched_class; check YAT_CASCHED_SCHED_CLASS placement in SCHED_DATA (include/asm-generic/vmlinux.lds.h)\n");
+		panic("sched: Yat-CASched sched_class must directly FOLLOW fair_sched_class; check YAT_CASCHED_SCHED_CLASS placement in SCHED_DATA (include/asm-generic/vmlinux.lds.h)\n");
 	if (unlikely(&idle_sched_class != &yat_casched_sched_class + 1))
-		panic("sched: Yat_CASched sched_class must directly PRECEDE idle_sched_class; check YAT_CASCHED_SCHED_CLASS placement in SCHED_DATA (include/asm-generic/vmlinux.lds.h)\n");
+		panic("sched: Yat-CASched sched_class must directly PRECEDE idle_sched_class; check YAT_CASCHED_SCHED_CLASS placement in SCHED_DATA (include/asm-generic/vmlinux.lds.h)\n");
 	BUG_ON(&fair_sched_class != &rt_sched_class + 1 ||
 	       &rt_sched_class   != &dl_sched_class + 1);
 #else

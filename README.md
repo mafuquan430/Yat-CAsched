@@ -1,16 +1,16 @@
-# Yat-CAShed
+# Yat-CASched
 
-[![CI](https://github.com/mafuquan430/Yat-CAshed/actions/workflows/ci.yml/badge.svg)](https://github.com/mafuquan430/Yat-CAshed/actions/workflows/ci.yml)
+[![CI](https://github.com/mafuquan430/Yat-CASched/actions/workflows/ci.yml/badge.svg)](https://github.com/mafuquan430/Yat-CASched/actions/workflows/ci.yml)
 [![License: GPL-2.0](https://img.shields.io/badge/kernel-GPL--2.0-blue.svg)](linux-6.8-main/COPYING)
 [![Java](https://img.shields.io/badge/simulator-JDK%2017%2B-orange.svg)](simulator)
 [![Kernel](https://img.shields.io/badge/kernel-Linux%206.8-informational.svg)](linux-6.8-main)
 
-> **Yat-CAShed（Yet Another Task Cache-Aware Scheduler）**
+> **Yat-CASched（Yat-Cache-Aware Sched）**
 > 一个面向多核 Linux 系统的缓存感知任务调度项目，涵盖内核调度器实现、调度算法模拟器与完整的论文/实验资料。
 
 ## 项目概述
 
-Yat-CAShed 基于 AJLR（Allocation of parallel Jobs based on Learned cache Recency）思想，实现了一个内置于 Linux 内核的缓存感知调度类。其核心目标是：在**缓存亲和性**与**负载均衡**之间做动态权衡，减少任务跨核迁移导致的缓存失效，从而提升多核系统的整体性能。
+Yat-CASched 基于 AJLR（Allocation of parallel Jobs based on Learned cache Recency）思想，实现了一个内置于 Linux 内核的缓存感知调度类。其核心目标是：在**缓存亲和性**与**负载均衡**之间做动态权衡，减少任务跨核迁移导致的缓存失效，从而提升多核系统的整体性能。
 
 - **调度策略 ID**：`SCHED_YAT_CASCHED = 8`
 - **缓存感知机制**：维护任务历史表与加速表，记录 `last_cpu`、`per_cpu_recency` 等状态
@@ -28,7 +28,7 @@ Yat-CAShed 基于 AJLR（Allocation of parallel Jobs based on Learned cache Rece
 
 ## 项目主页
 
-- 🌐 **在线主页**：<https://mafuquan430.github.io/Yat-CAshed/>（源码见 [`site/`](site/)）
+- 🌐 **在线主页**：<https://mafuquan430.github.io/Yat-CAsched/>（源码见 [`site/`](site/)）
   内容：项目定位、决策链路、实测结果、快速开始与文档导航。
   **首次使用需在仓库 Settings → Pages 把 Source 设为 `main` 分支的 `/docs` 目录**
   （仓库内已放好 `docs/.nojekyll`，不启用 Jekyll；页面是纯静态单文件、无外部字体/CDN，
@@ -63,7 +63,7 @@ Yat-CAShed 基于 AJLR（Allocation of parallel Jobs based on Learned cache Rece
 ## 目录结构
 
 ```
-Yat-CAShed/
+Yat-CASched/
 ├── README.md                    # 本文件
 ├── LICENSE                      # 许可证说明
 ├── Makefile                     # 顶层编排（check / docs-check / simulator / report）
@@ -78,7 +78,7 @@ Yat-CAShed/
 │   ├── setup-kernel.sh                                                    # 从上游 v6.8 重建内核树
 │   └── normalize_eol.py                                                   # 行尾归一化
 ├── .github/workflows/ci.yml     # CI（仓库检查 + 文档链接 + 命名 + 符号 + 补丁完整性 + 模拟器回放）
-├── linux-6.8-main/              # Linux 6.8 内核源码 + Yat-CAShed 调度类
+├── linux-6.8-main/              # Linux 6.8 内核源码 + Yat-CASched 调度类
 │   ├── kernel/sched/yat_casched.c          # 调度器核心实现（AJLR，冲突已解决）
 │   ├── include/linux/sched/yat_casched.h   # 调度器头文件
 │   ├── yat_casched优化记录.md               # 迭代优化记录
@@ -183,7 +183,7 @@ make -C simulator run         # 全量实验（100 用例）+ 可视化
 
 ### 4. 论文与资料（[`report/`](report)）
 
-- [`report/paper/`](report/paper)：毕业论文 LaTeX 源码（`Yat-CAShed.tex` 等章节文件）
+- [`report/paper/`](report/paper)：毕业论文 LaTeX 源码（`Yat-CASched.tex` 等章节文件）
 - 参考论文：AJLR（RTNS'23）、Cache-Aware Allocation of Parallel Jobs on Multi-cores
 - 初赛版/决赛版**历史**实现文档：[`docs/archive/`](docs/archive)（不再是事实来源）
 
@@ -234,7 +234,7 @@ make verify-all     # 以上 + 结构守卫 + 模拟器全套验证（CI 等价�
 论文编译：
 
 ```bash
-make report      # 优先 latexmk -xelatex，产物 report/paper/Yat-CAShed.pdf
+make report      # 优先 latexmk -xelatex，产物 report/paper/Yat-CASched.pdf
 ```
 
 ## 主要依赖

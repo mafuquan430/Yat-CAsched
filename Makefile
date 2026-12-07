@@ -1,4 +1,4 @@
-# Yat-CAShed 顶层编排 Makefile
+# Yat-CASched 顶层编排 Makefile
 # ------------------------------------------------------------
 # 本文件仅作为各子模块既有构建入口的「薄封装」，不重复实现逻辑。
 #   - 内核编译请在 linux-6.8-main/ 内执行（重量级，未纳入此处）
@@ -15,12 +15,12 @@ REPORT_DIR := report/paper
 
 help:
 	@echo "=========================================="
-	@echo " Yat-CAShed 顶层命令"
+	@echo " Yat-CASched 顶层命令"
 	@echo "=========================================="
 	@echo "  make check             仓库健康检查（冲突标记/空文件/结构）"
 	@echo "  make docs-check        Markdown 相对链接检查（失效链接即失败）"
 	@echo "  make numbers-check     论文/README 数字与归档数据一致性（不一致即失败）"
-	@echo "  make name-check        项目名拼写一致性检查（规范名 Yat-CAShed）"
+	@echo "  make name-check        项目名拼写一致性检查（规范名 Yat-CASched）"
 	@echo "  make structure-check   目录布局 / 文档索引 / 构建产物 / 软著交付件守卫"
 	@echo "  make package           收齐结题材料到 report/submission/dist/"
 	@echo "  make symbol-check      内核头文件/实现符号一致性检查（静态）"
@@ -64,7 +64,7 @@ docs-check:
 numbers-check:
 	@python3 scripts/check_numbers.py
 
-# 项目名拼写一致性：规范名 Yat-CAShed；豁免 docs/archive（历史快照）、
+# 项目名拼写一致性：规范名 Yat-CASched；豁免 docs/archive（历史快照）、
 # report（论文交付物）、patches（生成物）与二进制。
 name-check:
 	@python3 scripts/check_names.py
@@ -150,10 +150,10 @@ visualize:
 report:
 	@cd $(REPORT_DIR) && \
 		if command -v latexmk >/dev/null 2>&1; then \
-			latexmk -xelatex -interaction=nonstopmode -halt-on-error Yat-CAShed.tex; \
+			latexmk -xelatex -interaction=nonstopmode -halt-on-error Yat-CASched.tex; \
 		else \
-			xelatex -interaction=nonstopmode -halt-on-error Yat-CAShed.tex && \
-			xelatex -interaction=nonstopmode -halt-on-error Yat-CAShed.tex; \
+			xelatex -interaction=nonstopmode -halt-on-error Yat-CASched.tex && \
+			xelatex -interaction=nonstopmode -halt-on-error Yat-CASched.tex; \
 		fi
 
 tree:

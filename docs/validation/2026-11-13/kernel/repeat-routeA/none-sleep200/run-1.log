@@ -1,9 +1,9 @@
 === CFS vs Yat-CASched 对比 ===
-内核:     /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/arch/x86/boot/bzImage
+内核:     /root/LAB_ungraduate/Yat-CASched/linux-6.8-main/arch/x86/boot/bzImage
 负载:     tasks=8 iters=2000000 cpu=0 cpus=4 affinity=none sleep_us=200
 
 🔧 编译 yat_bench ...
-✅ initramfs: /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/yat_test_scripts/results/build/compare_initramfs.cpio.gz
+✅ initramfs: /root/LAB_ungraduate/Yat-CASched/linux-6.8-main/yat_test_scripts/results/build/compare_initramfs.cpio.gz
 
 ▶ 运行 QEMU: policy=cfs（smp=4，超时 300s）...
   ── A6 计数器 (policy=cfs) ──
@@ -104,8 +104,8 @@
  ✅ 这组负载满足 A8 的前提（可跨核 + 有唤醒），
     placements 的 ok/denied 才是 AJLR 真实接管率的证据。
 ------------------------------------------
- CSV: /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/yat_test_scripts/results/cfs_vs_yat.csv
- 日志: /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/yat_test_scripts/results/qemu_cfs.log  /root/LAB_ungraduate/Yat-CAshed/linux-6.8-main/yat_test_scripts/results/qemu_yat.log
+ CSV: /root/LAB_ungraduate/Yat-CASched/linux-6.8-main/yat_test_scripts/results/cfs_vs_yat.csv
+ 日志: /root/LAB_ungraduate/Yat-CASched/linux-6.8-main/yat_test_scripts/results/qemu_cfs.log  /root/LAB_ungraduate/Yat-CASched/linux-6.8-main/yat_test_scripts/results/qemu_yat.log
 
 注意：TCG 模拟下单次测量噪声较大，结论请以多次重复的中位数/分布为准，
       不要用单次 sum_wall 的小幅差异当作算法结论。

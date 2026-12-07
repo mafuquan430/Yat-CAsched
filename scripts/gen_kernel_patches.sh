@@ -115,7 +115,7 @@ make_patch() { # $1=文件名 $2=标题 $3...=路径列表（前缀 N: 表示新
   local name="$1" subject="$2"; shift 2
   local out="${OUT}/${name}"
   {
-    echo "From: Yat-CAShed <noreply@example.com>"
+    echo "From: Yat-CASched <noreply@example.com>"
     echo "Subject: [PATCH] ${subject}"
     echo "Upstream: linux v6.8 (torvalds)"
     echo ""
@@ -190,7 +190,7 @@ make_patch 0005-test-env.patch \
 # 注意：初赛版/决赛版实现文档已归档到仓库 docs/archive/（不随内核树分发），
 # 因此这里只打 `yat_casched优化记录.md`（内核树内的迭代记录）。
 make_patch 0006-docs.patch \
-  "docs: add Yat-CAShed optimization notes" \
+  "docs: add Yat-CASched optimization notes" \
   N:yat_casched优化记录.md
 
 # series（按序）
@@ -201,7 +201,7 @@ ls "$OUT"/0*.patch | xargs -n1 basename | sort > "${OUT}/series"
 
 # README
 cat > "${OUT}/README.md" <<'EOF'
-# 内核补丁包（Yat-CAShed）
+# 内核补丁包（Yat-CASched）
 
 本目录把 `linux-6.8-main/` 中相对上游 **linux v6.8** 的全部改动固化为补丁，
 使 83k 文件 / 1.6GB 的内核整树**不必入库**。

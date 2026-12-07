@@ -47,7 +47,7 @@
 #include <linux/uidgid_types.h>
 #include <asm/kmap_size.h>
 /*
- * Yat_CASched: struct sched_yat_casched_entity is embedded in task_struct
+ * Yat-CASched: struct sched_yat_casched_entity is embedded in task_struct
  * below, so the full definition (not just a forward declaration) must be
  * visible here. kernel/sched/sched.h includes the same header, which is
  * harmless because it is guarded, but this is the only *required* site.

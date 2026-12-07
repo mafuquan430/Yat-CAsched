@@ -1,4 +1,4 @@
-From: Yat-CAShed <noreply@example.com>
+From: Yat-CASched <noreply@example.com>
 Subject: [PATCH] x86/realmode: degrade gracefully when trampoline allocation fails
 Upstream: linux v6.8 (torvalds)
 

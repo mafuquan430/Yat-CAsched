@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-ROOT = "/root/LAB_ungraduate/Yat-CAshed"
+ROOT = "/root/LAB_ungraduate/Yat-CASched"
 OUT = os.path.join(ROOT, "soft-copyright", "03-说明书", "figures")
 
 # 中文字体

@@ -90,7 +90,7 @@ readme = read(ROOT + "/README.md")
 perf_csv = ROOT + "/linux-6.8-main/test_visualization/performance_results.csv"
 rows = list(csv.DictReader(io.open(perf_csv, encoding="utf-8")))
 perf = {}
-for sched in ("CFS", "Yat-CAShed"):
+for sched in ("CFS", "Yat-CASched"):
     rs = [r for r in rows if r["Scheduler"] == sched]
     perf[sched] = (
         "%.1f" % st.mean(float(r["CPU_Switches"]) for r in rs),
@@ -143,5 +143,5 @@ if errors:
     sys.exit(1)
 
 print("✅ 数字一致性检查通过：%d 项比对" % checks)
-print("   比赛期真机 CFS=%s / Yat=%s" % (perf["CFS"], perf["Yat-CAShed"]))
+print("   比赛期真机 CFS=%s / Yat=%s" % (perf["CFS"], perf["Yat-CASched"]))
 print("   空类标定 ρ 中位 %.3f（%d 轮）" % (st.median(null_rho), len(null_rho)))

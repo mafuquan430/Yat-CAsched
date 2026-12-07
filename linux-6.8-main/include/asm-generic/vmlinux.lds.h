@@ -124,7 +124,7 @@
  * used to determine the order of the priority of each sched class in
  * relation to each other.
  *
- * NOTE: the Yat_CASched class is only emitted when it is configured in.
+ * NOTE: the Yat-CASched class is only emitted when it is configured in.
  * Keeping the slot conditional means an ordering mistake can only ever
  * come from an explicit edit of this file, and sched_init() re-checks the
  * resulting order at boot (see kernel/sched/core.c) so a mistake panics

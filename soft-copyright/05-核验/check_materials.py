@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOFTWARE = "Yat-CAShed 缓存感知调度软件"
+SOFTWARE = "Yat-CASched 缓存感知调度软件"
 VERSION = "V1.0"
 
 OK, BAD = "  [通过]", "  [失败]"

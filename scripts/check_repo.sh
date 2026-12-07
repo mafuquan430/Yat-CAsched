@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Yat-CAShed 仓库健康检查
+# Yat-CASched 仓库健康检查
 # 由顶层 `make check` 与 CI 调用。发现阻断性问题时以非零码退出。
 set -uo pipefail
 
@@ -9,7 +9,7 @@ cd "$ROOT"
 fail=0
 
 echo "=========================================="
-echo " Yat-CAShed 仓库健康检查"
+echo " Yat-CASched 仓库健康检查"
 echo "=========================================="
 
 # 1) 合并冲突标记守卫（仅检查项目自身文件，跳过完整内核树 / 第三方 jar）

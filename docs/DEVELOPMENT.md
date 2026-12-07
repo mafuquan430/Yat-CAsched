@@ -1,6 +1,6 @@
 # 开发环境与构建指南
 
-本指南描述 Yat-CAShed 三大模块（内核、模拟器、可视化/报告）的环境准备与常用命令。
+本指南描述 Yat-CASched 三大模块（内核、模拟器、可视化/报告）的环境准备与常用命令。
 
 ## 1. 快速命令（顶层 Makefile）
 
@@ -144,11 +144,11 @@ make report              # 仓库根目录执行，内部优先 latexmk -xelatex
 
 # 或手工执行
 cd report/paper
-latexmk -xelatex Yat-CAShed.tex   # 推荐：自动多遍 + 交叉引用
-# 无 latexmk 时：xelatex Yat-CAShed.tex 执行两遍
+latexmk -xelatex Yat-CASched.tex   # 推荐：自动多遍 + 交叉引用
+# 无 latexmk 时：xelatex Yat-CASched.tex 执行两遍
 ```
 
-产物：`report/paper/Yat-CAShed.pdf`（约 24 页）。
+产物：`report/paper/Yat-CASched.pdf`（约 24 页）。
 章节文件放在 `chapters/` 子目录（`ch1-intro.tex` … `ch7-outlook.tex`），
 主文件通过 `\input{<文件名>}` 引用。
 
@@ -162,7 +162,7 @@ latexmk -xelatex Yat-CAShed.tex   # 推荐：自动多遍 + 交叉引用
 3. **文档链接检查**：`python3 scripts/check_docs.py`（Markdown 相对链接必须可解析，
    含 `soft-copyright/` 下的材料）。
 4. **数字重算**：`python3 scripts/check_numbers.py`（66 项，从归档 CSV 重算）。
-5. **项目名一致性**：`python3 scripts/check_names.py`（散文层规范名 `Yat-CAShed`）。
+5. **项目名一致性**：`python3 scripts/check_names.py`（散文层规范名 `Yat-CASched`）。
 6. **符号一致性检查**：`bash scripts/check_symbols.sh`（头文件声明 vs 实现定义、链接属性一致性）。
 7. **补丁包校验**：`bash scripts/kernel-patch.sh --check`（SHA256 + hunk 数）。
 8. **模拟器构建与回放**：`make -C simulator compile` → `lib-test` → `test` → `run-quick`。
@@ -293,7 +293,7 @@ Route A 的验收量是计数器而不是墙钟：`balance_runs` 757 → 9、`ba
 
 ## 8. 命名与提交规范
 
-- 项目名统一为 **Yat-CAShed**（文档标题中可用 `Yat-CAShed`，但代码标识符统一 `yat_casched`）。
+- 项目名统一为 **Yat-CASched**（文档标题中可用 `Yat-CASched`，但代码标识符统一 `yat_casched`）。
 - 提交信息采用约定式前缀（沿用现有风格）：
   `feat:` / `fix:` / `docs:` / `chore:` / `refactor:` / `test:`。
 - 详细贡献流程见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。

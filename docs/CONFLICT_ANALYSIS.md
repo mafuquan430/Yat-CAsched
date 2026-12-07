@@ -462,7 +462,7 @@ kernel/sched/sched.h
 |------|------|
 | `chore(repo)` | 补齐此前未入库的工程文件（`.gitattributes`、`.editorconfig`、`Makefile`、`docs/`、`scripts/`、CI 配置）+ 新增 `normalize_eol.py` |
 | `fix(linux-6.8-main)` | 补齐 1487 个丢失文件、修 `.gitignore` 四处误伤、全树 CRLF→LF、恢复 1225 个 exec bit |
-| `chore(simulator,report,docs)` | 移除 29 个死依赖 JAR、删除 0 字节 `Yat-CAShed_new.tex`、模拟器与报告行尾统一 |
+| `chore(simulator,report,docs)` | 移除 29 个死依赖 JAR、删除 0 字节 `Yat-CASched_new.tex`、模拟器与报告行尾统一 |
 | `docs` | 记录 §8.6 仓库完整性修复（本文档 + `CHANGELOG` + `ROADMAP` A1） |
 | `fix(linux-6.8-main)` 二 | 修 15 个断链 symlink（`100644`→`120000`）、修 13 处大小写冲突内容错位、`init/Kconfig` 缩进改 Tab |
 

@@ -1,5 +1,5 @@
 # ============================================================
-# Yat-CAShed 仓库根目录忽略规则
+# Yat-CASched 仓库根目录忽略规则
 # 说明：内核源码目录 linux-6.8-main/ 内另有其自身的 .gitignore，
 #       本文件仅用于屏蔽根目录下的构建产物、缓存与临时文件。
 # ============================================================
@@ -123,4 +123,8 @@ report/submission/dist/
 
 # 100 MB 的旧版答辩 PPT：文件留在磁盘上（report/ 里可直接打开），
 # 但不再入库——它在历史里已经存在过一次，重复提交只会让仓库更大。
-report/Yat-CAshed.pptx
+report/Yat-CASched.pptx
+
+# Windows / WPS 同步侧车文件
+*:Zone.Identifier
+*:WPSSyncID

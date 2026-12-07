@@ -6,7 +6,7 @@
 \usepackage{lastpage}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small \texttt{Yat-CAShed 缓存感知调度软件} \ \texttt{V1.0}}
+\fancyhead[L]{\small \texttt{Yat-CASched 缓存感知调度软件} \ \texttt{V1.0}}
 \fancyhead[R]{\small 第 \thepage\ 页 / 共 \pageref{LastPage} 页}
 \renewcommand{\headrulewidth}{0.4pt}
 \fancyfoot[C]{}
@@ -284,7 +284,7 @@ static inline void init_yat_casched_rq(struct yat_casched_rq *rq) { }
 #define _TRACE_YAT_CASCHED_H
 #include <linux/tracepoint.h>
 /*
- * Yat_CASched 可观测性接口
+ * Yat-CASched 可观测性接口
  *
  * 为什么必须用 tracepoint 而不是 printk：
  *   调度类的 enqueue/dequeue/pick_next_task/balance 全部跑在持 rq_lock、
@@ -481,7 +481,7 @@ TRACE_EVENT(yat_casched_account,
 #include <trace/define_trace.h>
 /* ==================== 文件：linux-6.8-main/kernel/sched/yat_casched.c ==================== */
 /*
- * Yat-CAShed - AJLR层级化DAG调度器 (Decision Final Version)
+ * Yat-CASched - AJLR层级化DAG调度器 (Decision Final Version)
  *
  * 基于AJLR (Allocation of parallel Jobs based on Learned cache Recency)思想的
  * 层级化调度器实现：
@@ -524,7 +524,7 @@ TRACE_EVENT(yat_casched_account,
  *
  * CREATE_TRACE_POINTS 必须恰好出现在**一个** .c 文件里，且要在
  * include 之前定义，否则 <trace/define_trace.h> 会为每个 TRACE_EVENT
- * 生成重复定义。这里就是 Yat_CASched 的唯一实例化点。
+ * 生成重复定义。这里就是 Yat-CASched 的唯一实例化点。
  */
 #define CREATE_TRACE_POINTS
 #include <trace/events/yat_casched.h>
@@ -2909,7 +2909,7 @@ BOOT_DIR="boot_test_scripts"          # 只读：C 源码
 BUILD_DIR="test_with_programs_build"  # 只写：编译产物，已被 .gitignore 覆盖
 OUT_DIR="test_with_programs_initramfs"
 OUT_IMAGE="test_with_programs.cpio.gz"
-echo "=== 创建 Yat-CAShed 测试 initramfs ==="
+echo "=== 创建 Yat-CASched 测试 initramfs ==="
 echo "内核根目录: $KERNEL_DIR"
 # ---------------------------------------------------------------
 # 1. 检查基础工具
@@ -2976,7 +2976,7 @@ done
 {
     echo '#!/bin/busybox sh'
     echo ''
-    echo 'echo "=== Yat-CAShed 测试环境启动成功 ==="'
+    echo 'echo "=== Yat-CASched 测试环境启动成功 ==="'
     echo 'echo "内核版本: $(busybox uname -r)"'
     echo ''
     echo '/bin/busybox mount -t proc proc /proc'
@@ -3276,20 +3276,20 @@ for label, d in (("优化前 #19", hist), ("当前 #20", main)):
 问题背景
 --------
 仓库里历史上出现过 6 种项目名写法：
-    Yat-CAShed    Yat_CAShed    Yat_Casched      name-check:ignore
-    Yat-CASCHED   Yat_CAshed    yat_CAShed       name-check:ignore
+    Yat-CASched    Yat-CASched    Yat-CASched      name-check:ignore
+    Yat-CASched   Yat-CASched    yat_casched       name-check:ignore
 散文层混用不会让程序出错，所以一直没人修；但它会让人分不清
-"这是同一个项目还是两个"，也让搜索失效（搜 `Yat-CAShed` 漏掉一半）。
+"这是同一个项目还是两个"，也让搜索失效（搜 `Yat-CASched` 漏掉一半）。
 规范名
 ------
-`Yat-CAShed`（Yet Another Task CAShed / Cache-Aware Scheduler）。
+`Yat-CASched`（Yat-Cache-Aware Sched）。
 判定依据不是"哪个出现得多"，而是**哪一个与外部不可变标识绑定**：
-  * git remote         git@github.com:donotcryok/Yat-CAShed.git
-  * CI badge URL       github.com/mafuquan/Yat-CAShed/actions/...
-  * 论文标题           \\title{Yat-CAShed: ...}（report/原理.tex）
-  * 仓库根目录名       Yat-CAShed/
+  * git remote         git@github.com:donotcryok/Yat-CASched.git
+  * CI badge URL       github.com/mafuquan/Yat-CASched/actions/...
+  * 论文标题           \\title{Yat-CASched: ...}（report/原理.tex）
+  * 仓库根目录名       Yat-CASched/
 这三种外部引用（URL / 已发布的论文标题 / 目录名）一旦改动就断链或失真，
-因此它们决定了规范名的唯一合理取值。`Yat-Casched` 只出现在本仓库自己写的  name-check:ignor
+因此它们决定了规范名的唯一合理取值。`Yat-CASched` 只出现在本仓库自己写的  name-check:ignor
     e
 约定文字里，没有外部绑定，属于"可以改"的一方。  name-check:ignore
 哪些地方**不**检查
@@ -3298,7 +3298,7 @@ for label, d in (("优化前 #19", hist), ("当前 #20", main)):
    改了就不再是"当时那份文档"了。归档前的名字在归档 README 中登记。
 2. `report/`：论文、报告、参考材料与早期草稿。这些是**交付物/写作素材**，
    其中的写法应当随论文定稿统一，而不是被工程门禁反向约束。
-   （论文标题本身就用 `Yat-CAShed`，与规范名一致。）
+   （论文标题本身就用 `Yat-CASched`，与规范名一致。）
 3. `patches/`：由 `scripts/gen_kernel_patches.sh` 生成，属于产物；
    其内容随源文件生成，检查它没有意义，重生成即可。
 4. 二进制与压缩产物：`.pdf` `.pptx` `.docx` `.jar` `.png` 等。
@@ -3307,9 +3307,9 @@ for label, d in (("优化前 #19", hist), ("当前 #20", main)):
 白名单（行级）
 --------------
 以下情形**不算违规**，因为其中的写法是被引用的字面量，不是叙述：
-  * 出现在 URL 里（`github.com/.../Yat-CAShed`）；
-  * 出现在**已存在的文件名**里（`Yat-CAShed.tex`、`Yat-CAShed.pdf`、
-    `yat_CAshed.pdf`）；
+  * 出现在 URL 里（`github.com/.../Yat-CASched`）；
+  * 出现在**已存在的文件名**里（`Yat-CASched.tex`、`Yat-CASched.pdf`、
+    `yat_casched.pdf`）；
   * 该行含显式标记 `name-check:ignore`。用于「必须列出错误写法才说得清」的
     规则说明行——例如 `CONTRIBUTING.md` §6 的命名规则。**这是逃生舱，不是常规手段**：
 \end{Verbatim}
@@ -3328,7 +3328,7 @@ import subprocess
 import sys
 from pathlib import Path
 # 规范名
-CANONICAL = "Yat-CAShed"
+CANONICAL = "Yat-CASched"
 # 需要规整的写法（规范名本身不在其中）。
 #
 # 本元组必须逐字写出每一种错误拼法，否则检查器认不出它们 —— 这些
@@ -3336,13 +3336,13 @@ CANONICAL = "Yat-CAShed"
 # 行级豁免标记：这是 `LINE_ALLOW_SUBSTRINGS` 里 `name-check:ignore`
 # 被设计出来的场景（与 CONTRIBUTING.md §6 的命名规则表同理）。
 VARIANTS = (  # name-check:ignore
-    "Yat_CAShed",       # name-check:ignore
-    "Yat_Casched",      # name-check:ignore
-    "Yat-CASCHED",      # name-check:ignore
-    "Yat_CAshed",       # name-check:ignore
-    "yat_CAShed",       # name-check:ignore
-    "Yat-Casched",      # name-check:ignore
-    "YAT_CASHED",       # name-check:ignore
+    "Yat-CASched",       # name-check:ignore
+    "Yat-CASched",      # name-check:ignore
+    "Yat-CASched",      # name-check:ignore
+    "Yat-CASched",       # name-check:ignore
+    "yat_casched",       # name-check:ignore
+    "Yat-CASched",      # name-check:ignore
+    "YAT_CASCHED",       # name-check:ignore
 )
 VARIANT_RE = re.compile("|".join(re.escape(v) for v in VARIANTS))
 # 整目录豁免
@@ -3382,10 +3382,10 @@ BINARY_EXT = {
 # 行级白名单：出现这些子串的行豁免
 LINE_ALLOW_SUBSTRINGS = (
     "github.com/",          # URL 里的是仓库名，不可改
-    "Yat-CAShed.tex",       # 已存在的论文主文件名
-    "Yat-CAShed.pdf",       # 已存在的产物名
-    "yat_CAshed.pdf",       # 历史产物名
-    "Yat-CAShed_new.tex",   # 已删除文件的记录（CHANGELOG 历史条目）
+    "Yat-CASched.tex",       # 已存在的论文主文件名
+    "Yat-CASched.pdf",       # 已存在的产物名
+    "yat_casched.pdf",       # 历史产物名
+    "Yat-CASched_new.tex",   # 已删除文件的记录（CHANGELOG 历史条目）
     "name-check:ignore",    # 显式行级豁免（用于必须列举错误写法的规则说明）
 )
 def tracked_files() -> list[str]:
@@ -3448,7 +3448,7 @@ def main() -> int:
     print()
     print(f"修法：把上表中的写法改为 `{CANONICAL}`。")
     print("以下情形可豁免（请勿为此修改门禁，而是确认是否真的该改）：")
-    print("  * 指向已存在文件/URL 的字面量（如 Yat-CAShed.tex）—— 文件名不是散文；")
+    print("  * 指向已存在文件/URL 的字面量（如 Yat-CASched.tex）—— 文件名不是散文；")
     print("  * docs/archive/ 下的历史文档正文 —— 归档件保持原样。")
     return 1
 if __name__ == "__main__":
@@ -3498,8 +3498,8 @@ SKIP_DIRS = {".git", "classes", "out", "result", "node_modules", "__pycache__", 
 \begin{yatpage}
 \begin{Verbatim}[fontsize=\fontsize{8.2}{9.8}\selectfont]
 LINK_BASE_OVERRIDES = {
-    "docs/archive/Yat-CAShed-初赛版实现文档.md": "linux-6.8-main",
-    "docs/archive/Yat-CAShed-决赛版实现文档.md": "report/paper",
+    "docs/archive/Yat-CASched-初赛版实现文档.md": "linux-6.8-main",
+    "docs/archive/Yat-CASched-决赛版实现文档.md": "report/paper",
 }
 # 归档件开头有一段**新增的**归档 banner（不是原文），它的链接是按新位置写的。
 # 该标记之后才切换到"原目录"基准。标记前的行一律按文件实际位置解析。

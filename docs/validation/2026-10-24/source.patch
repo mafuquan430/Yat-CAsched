@@ -46,7 +46,7 @@ diff --git a/README.md b/README.md
 index 8eae2b640..5f2b3a83d 100644
 --- a/README.md
 +++ b/README.md
-@@ -232,3 +232,5 @@ make report      # 优先 latexmk -xelatex，产物 report/paper/Yat-CAShed.pdf
+@@ -232,3 +232,5 @@ make report      # 优先 latexmk -xelatex，产物 report/paper/Yat-CASched.pdf
    第三方依赖 `simulator/lib/commons-math3-3.6.1.jar` 归其作者所有（Apache-2.0）。
  - **文档与论文**（`docs/`、`report/` 中本项目撰写部分）：学术研究与教学使用，转载请注明出处。
    `report/` 内引用的第三方论文 PDF 版权归原作者，仅作学习研究。
@@ -127,7 +127,7 @@ diff --git a/docs/DIRECTORY.md b/docs/DIRECTORY.md
 index 5a25352a0..2ac8181a5 100644
 --- a/docs/DIRECTORY.md
 +++ b/docs/DIRECTORY.md
-@@ -43,16 +43,18 @@ Yat-CAShed/
+@@ -43,16 +43,18 @@ Yat-CASched/
  │   ├── kernel/sched/yat_casched.c         # 调度器核心（AJLR，路线 A）
  │   ├── include/linux/sched/yat_casched.h  # 数据结构与接口声明
  │   ├── yat_casched优化记录.md              # 迭代优化记录
@@ -253,7 +253,7 @@ index 3d95892ae..99f108047 100755
 -#!/bin/bash
 +ig#!/bin/bash
  #
- # 一键启动「交互式」Yat-CAShed 测试环境（进 shell 手动跑命令、看 proc/debugfs）。
+ # 一键启动「交互式」Yat-CASched 测试环境（进 shell 手动跑命令、看 proc/debugfs）。
  #
 diff --git a/patches/0005-test-env.patch b/patches/0005-test-env.patch
 index 401c03eab..7bfb2f8a2 100644
@@ -265,7 +265,7 @@ index 401c03eab..7bfb2f8a2 100644
  +++ b/boot_test_scripts/README.md
 -@@ -0,0 +1,102 @@
 +@@ -0,0 +1,137 @@
- +# Yat-CAShed 用户态测试程序（只放 C 源码）
+ +# Yat-CASched 用户态测试程序（只放 C 源码）
  +
  +## 目录约定（重要）
 @@ -43,25 +43,56 @@ Upstream: linux v6.8 (torvalds)
@@ -353,13 +353,13 @@ index 4d1eebac0..87801b3d1 100644
 -9f604e4b39adaf991768d34e8a04a0a79bdb03e486979df81706c5dc913e2d37  0005-test-env.patch
 +cf248f0a3b1d27b5b5ae081c72c6dc152de2f1614fcc3386333067ef0852e025  0005-test-env.patch
  e0f8a23ba3f33ce941ab4767cf5f2a904db901d40bf46479daeed2f88935cc0b  0006-docs.patch
-diff --git a/report/paper/Yat-CAShed.pdf b/report/paper/Yat-CAShed.pdf
+diff --git a/report/paper/Yat-CASched.pdf b/report/paper/Yat-CASched.pdf
 index 684670d49..ae90d9f8f 100644
-Binary files a/report/paper/Yat-CAShed.pdf and b/report/paper/Yat-CAShed.pdf differ
-diff --git a/report/paper/Yat-CAShed.tex b/report/paper/Yat-CAShed.tex
+Binary files a/report/paper/Yat-CASched.pdf and b/report/paper/Yat-CASched.pdf differ
+diff --git a/report/paper/Yat-CASched.tex b/report/paper/Yat-CASched.tex
 index dec9e1f88..eb3a06f9a 100644
---- a/report/paper/Yat-CAShed.tex
-+++ b/report/paper/Yat-CAShed.tex
+--- a/report/paper/Yat-CASched.tex
++++ b/report/paper/Yat-CASched.tex
 @@ -1,13 +1,13 @@
  \documentclass[a4paper]{article}
  
@@ -395,7 +395,7 @@ index 78920be6a..bee3dd324 100644
 -% 负责人：林炜东
 -
  \section*{摘要}
-+本文研究多核系统中缓存亲和性与负载均衡之间的权衡，介绍 Yat-CAShed 的缓存感知调度原型、Java 分配模拟器及 Linux 6.8 调度类集成。设计借鉴缓存重用距离与 Cache Recency Profile，通过任务历史信息辅助核心选择。实验方法区分统一模型下的分配比较、内核路径功能验证和真实系统性能评估，并明确模型指标与硬件测量的区别。现有内核历史记录表明相关决策路径能够被触发，但尚未建立优于 CFS 的性能证据；本文不据此宣称普遍性能优势或硬实时保证。后续验证需要版本化原始数据、多种子配对实验以及真实平台重复测量。
++本文研究多核系统中缓存亲和性与负载均衡之间的权衡，介绍 Yat-CASched 的缓存感知调度原型、Java 分配模拟器及 Linux 6.8 调度类集成。设计借鉴缓存重用距离与 Cache Recency Profile，通过任务历史信息辅助核心选择。实验方法区分统一模型下的分配比较、内核路径功能验证和真实系统性能评估，并明确模型指标与硬件测量的区别。现有内核历史记录表明相关决策路径能够被触发，但尚未建立优于 CFS 的性能证据；本文不据此宣称普遍性能优势或硬实时保证。后续验证需要版本化原始数据、多种子配对实验以及真实平台重复测量。
  
 -本文档详细介绍了Yat-CASched（面向多核实时系统的轻量化缓存感知型调度方法）的设计与实现。Yat-CASched是一种创新的缓存感知分配算法，专门设计用于多核系统中有向无环图(DAG)任务的高效调度。该算法通过引入缓存重用距离(Cache Recency)的概念，结合Cache Recency Profile (CRP)模型来预测作业在特定核心上的执行时间改进情况，实现了系统级别的缓存性能优化。本项目在理论基础上实现了完整的调度器原型系统，并通过详尽的测试验证了算法的有效性和优越性。
 -
@@ -1048,10 +1048,10 @@ index 3d1e06f1c..a069b7e54 100644
 -\begin{code}
 -# kernel/sched/Kconfig
 -config SCHED_CLASS_YAT_CASCHED
--    bool "Yat_Casched scheduling class"
+-    bool "Yat-CASched scheduling class"
 -    default y
 -    help
--      启用Yat_Casched调度类。该调度器通过优先保持任务在
+-      启用Yat-CASched调度类。该调度器通过优先保持任务在
 -      上次使用的CPU上运行来提供CPU亲和性优化。
 -\end{code}
 -
@@ -1075,7 +1075,7 @@ index 3d1e06f1c..a069b7e54 100644
 -
 -int ret = sched_setscheduler(pid, SCHED_YAT_CASCHED, &param);
 -if (ret == 0) {
--    printf("Successfully set Yat_Casched policy\n");
+-    printf("Successfully set Yat-CASched policy\n");
 -}
 -\end{code}
 -
@@ -1100,7 +1100,7 @@ index 3d1e06f1c..a069b7e54 100644
 -# 启用Yat-CASched调度器
 -make menuconfig
 -# 选择：Processor type and features -> 
--#       Yat_Casched scheduling class
+-#       Yat-CASched scheduling class
 -\end{code}
 -
 -\textbf{2. 编译验证}
@@ -1457,7 +1457,7 @@ index 80f2ed82f..a0037ee10 100644
 +    }
      public static void main(String[] args) {
          System.out.println("==========================================");
-         System.out.println(" Yat-CAShed 模拟器单元测试");
+         System.out.println(" Yat-CASched 模拟器单元测试");
          System.out.println("==========================================");
  
 +        testMetricBoundaries();

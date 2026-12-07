@@ -1,4 +1,4 @@
-# Yat-CAShed: Cache-Aware Scheduling Simulator
+# Yat-CASched: Cache-Aware Scheduling Simulator
 
 > **一个高性能的缓存感知任务调度模拟器**
 > 专注于多核处理器环境下的缓存敏感任务调度算法研究
@@ -38,7 +38,7 @@
 
 ### 系统概述
 
-**Yat-CAShed**（Yet Another Task Cache-Aware Scheduler）是一个专门用于研究缓存感知任务调度算法的高性能模拟器。该系统专注于多核处理器环境下的任务调度优化，特别是考虑缓存层次结构对调度性能的影响。
+**Yat-CASched**（Yat-Cache-Aware Sched）是一个专门用于研究缓存感知任务调度算法的高性能模拟器。该系统专注于多核处理器环境下的任务调度优化，特别是考虑缓存层次结构对调度性能的影响。
 
 ### 核心功能特点
 

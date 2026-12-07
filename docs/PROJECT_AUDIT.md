@@ -36,7 +36,7 @@
 
 | 编号 | 问题 | 影响 | 状态 |
 |------|------|------|------|
-| B-01 | `report/paper/Yat-CAShed.tex` 使用 `\input{chapters/...}`，而实际章节文件与主文件平铺 | `make report` 必然失败 | ✅ 已改为扁平路径 |
+| B-01 | `report/paper/Yat-CASched.tex` 使用 `\input{chapters/...}`，而实际章节文件与主文件平铺 | `make report` 必然失败 | ✅ 已改为扁平路径 |
 | B-02 | 顶层 `Makefile` 的 `report` 目标未处理多遍编译与错误中止 | 交叉引用/目录可能缺失；错误被吞 | ✅ 改用 `latexmk -xelatex -halt-on-error`，无 `latexmk` 时回退两遍 |
 | B-03 | 论文正文含 emoji（🎯）与 `✓`，Latin Modern 无对应字形 | 编译警告、PDF 缺字 | ✅ 改为 `\checkmark` 并移除 emoji |
 | B-04 | `create_test_initramfs.sh` 硬编码 6 个不存在的 `.c` 源文件 | 脚本在干净检出上必失败 | ✅ 改为扫描实际存在的 `*.c` 并逐个编译 |

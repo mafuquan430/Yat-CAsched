@@ -15,8 +15,8 @@
 
 | 归档文件 | 原位置 | 定位 |
 |----------|--------|------|
-| [`Yat-CAShed-初赛版实现文档.md`](Yat-CAShed-初赛版实现文档.md) | `linux-6.8-main/Yat_Casched开发文档.md` | 初赛版的实现描述 |
-| [`Yat-CAShed-决赛版实现文档.md`](Yat-CAShed-决赛版实现文档.md) | `report/paper/Yat_Casched_完整实现文档.md` | 决赛 AJLR 版的实现描述 |
+| [`Yat-CASched-初赛版实现文档.md`](Yat-CASched-初赛版实现文档.md) | `linux-6.8-main/Yat-CASched开发文档.md` | 初赛版的实现描述 |
+| [`Yat-CASched-决赛版实现文档.md`](Yat-CASched-决赛版实现文档.md) | `report/paper/Yat-CASched_完整实现文档.md` | 决赛 AJLR 版的实现描述 |
 
 归档理由：
 
@@ -43,8 +43,8 @@
 
 | 文档 | 定位 | 状态 |
 |------|------|------|
-| [`Yat-CAShed-初赛版实现文档.md`](Yat-CAShed-初赛版实现文档.md) | 初赛版实现描述 | 历史版本，仅作参考 |
-| [`Yat-CAShed-决赛版实现文档.md`](Yat-CAShed-决赛版实现文档.md) | 决赛版实现描述 | 历史版本，主线思路的来源 |
+| [`Yat-CASched-初赛版实现文档.md`](Yat-CASched-初赛版实现文档.md) | 初赛版实现描述 | 历史版本，仅作参考 |
+| [`Yat-CASched-决赛版实现文档.md`](Yat-CASched-决赛版实现文档.md) | 决赛版实现描述 | 历史版本，主线思路的来源 |
 
 ## 后续可考虑归档的对象
 
@@ -52,6 +52,6 @@
 |------|------|----------|
 | `report/初赛项目报告(1)(1).txt` | 早期草稿，已被论文取代 | 论文定稿 |
 | `report/proj59.pptx` / `proj59.pdf` | 体积大（≈24MB / ≈4.5MB） | 改用 Release 附件或 Git LFS |
-| `report/paper/yat_CAsched.pdf` | 历史编译产物 | 确认 `make report` 可复现后 |
+| `report/paper/yat_casched.pdf` | 历史编译产物 | 确认 `make report` 可复现后 |
 
 > 目前这些文件仍保留在原位置，仅在此登记，不做实际移动。

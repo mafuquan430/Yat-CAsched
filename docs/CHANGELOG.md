@@ -3,6 +3,20 @@
 本项目自本文件引入之日起采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录变更。
 日期格式为 `YYYY-MM-DD`。
 
+## [2026-12-07] 项目名统一为 Yat-CASched
+
+全仓库统一项目名。规范名 **Yat-CASched**，全称 **Yat-Cache-Aware Sched**，
+`CASched` 是 `Cache-Aware Sched` 的首字母缩写，因此中间的 `c` 不能省。
+
+改动范围：
+
+- 散文与文档：README、`docs/`、站点、论文与比赛版正文、软著材料，一律改为 `Yat-CASched`；
+- 文件名：`Yat-CAShed.tex` / `Yat-CAShed-比赛版.pdf` / 归档实现文档等改为 `Yat-CASched*`；<!-- name-check:ignore -->
+- 内核符号保持既有约定不变：`yat_casched`、`YAT_CASCHED`、`SCHED_YAT_CASCHED`；
+- 门禁 `scripts/check_names.py` 的规范名与变体表同步重写，`make name-check` 全绿；
+- 由 LaTeX / Office 源文件重新生成了对应 PDF 与 docx/pptx；
+- 站点链接与 `og:url`、badge 指向新仓库名（仓库改名后生效）。
+
 ## [2026-11-17] 工程化加固：结构守卫 + 软著提交指引
 
 本轮不加新机制，只把"目录与文档的组织"也纳入可执行检查，并把软著提交过程写成逐步指引。
@@ -480,7 +494,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 
 ### 变更（Changed）
 
-- **项目名统一（P1）**：散文层统一为 `Yat-CAShed`；代码标识符保持
+- **项目名统一（P1）**：散文层统一为 `Yat-CASched`；代码标识符保持
   `yat_casched` / `YAT_CASCHED`（内核命名习惯），注册名 `SCHED_YAT_CASCHED` 不变。
   新增 [`scripts/check_names.py`](../scripts/check_names.py) 与 `make name-check`，
   机械回归散文层残留（白名单之外出现变体写法即失败）。
@@ -859,7 +873,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 ### 变更（Changed）
 
 - [`README.md`](README.md)：新增「文档导航」与冲突警示，补充顶层工程文件说明；
-  **CI 徽章 OWNER 占位符替换为 `mafuquan`**（`https://github.com/mafuquan/Yat-CAShed`）。
+  **CI 徽章 OWNER 占位符替换为 `mafuquan`**（`https://github.com/mafuquan/Yat-CASched`）。
 - [`README.md`](README.md)：`yat_casched.c` 的冲突警示由「⚠️ 未解决」改为「✅ 已按路线 A 解决」，
   并补充 [`docs/EXPERIMENT_REPORT.md`](../docs/EXPERIMENT_REPORT.md) 导航项。
 - [`scripts/check_repo.sh`](../scripts/check_repo.sh)：**移除 `KNOWN_CONFLICT_FILES` 冲突白名单**——
@@ -874,13 +888,13 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 ### 修复（Fixed）
 
 - **论文构建链修复**（[`Makefile`](../Makefile) 的 `report` 目标 + 论文源）：
-  - [`report/paper/Yat-CAShed.tex`](../report/paper/Yat-CAShed.tex)：`\input{chapters/...}`
+  - [`report/paper/Yat-CASched.tex`](../report/paper/Yat-CASched.tex)：`\input{chapters/...}`
     指向**不存在的子目录**（章节文件实际平铺在 `report/paper/` 下），改为平铺文件名。
   - `report/paper/后期重写版/chapter4-theory.tex`（该八章版已被七章版取代并从仓库移除，历史见 git）：替换 `lmroman10-bold`
     无字形的字符 —— 8 处 `✓`（U+2713）改为 `\checkmark`，1 处 `🎯`（U+1F3AF）删除。
   - `make report` 改为 `latexmk -xelatex -halt-on-error`（无 `latexmk` 时回退两遍 `xelatex`），
     失败即非零退出，不再「构建成功但缺字/缺页」。
-  - 清除损坏的 `Yat-CAShed.aux`（含 NUL 字节，导致 `! Text line contains an invalid
+  - 清除损坏的 `Yat-CASched.aux`（含 NUL 字节，导致 `! Text line contains an invalid
     character. l.1 ^^@` 而中断）后重建：**25 页 / 0 missing character**。
 - **失效文档链接 4 处**（由新门禁首次运行发现）：两处指向不存在的图片，
   两处 `../` 层级错误；已改为实际存在的 `test_visualization/img/*.png` 与正确相对路径。
@@ -932,7 +946,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 - 删除 0 字节空文件：
   - `linux-6.8-main/boot_test_scripts/yat_scheduler_test.c`
   - `linux-6.8-main/boot_test_scripts/test_simple_history_validation.c`
-  - `report/paper/Yat-CAShed_new.tex`
+  - `report/paper/Yat-CASched_new.tex`
 
 ### 验证（Verified）
 

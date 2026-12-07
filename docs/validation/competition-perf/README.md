@@ -10,7 +10,7 @@
 
 ## 汇总（10 轮均值）
 
-| 指标 | CFS | Yat-CAshed | 变化 |
+| 指标 | CFS | Yat-CASched | 变化 |
 |---|---|---|---|
 | 平均 CPU 切换次数 | 16.0 | 2.2 | **−85.9%** |
 | 逐线程切换范围 | 5–27 | 0–5 | — |
@@ -24,7 +24,7 @@ cd linux-6.8-main/test_visualization
 python3 - <<'PY'
 import csv, statistics as st
 rows = list(csv.DictReader(open("performance_results.csv")))
-for pol in ("CFS", "Yat-CAShed"):
+for pol in ("CFS", "Yat-CASched"):
     sel = [r for r in rows if r["Scheduler"] == pol]
     sw = [int(r["CPU_Switches"]) for r in sel]
     et = [float(r["Execution_Time"]) for r in sel]

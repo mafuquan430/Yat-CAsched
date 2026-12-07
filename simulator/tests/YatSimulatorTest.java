@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * Yat-CAShed 模拟器单元测试（零依赖、无需 JUnit）。
+ * Yat-CASched 模拟器单元测试（零依赖、无需 JUnit）。
  *
  * 覆盖不可变/确定性核心逻辑，作为算法回归的“安全网”：
  *   [1] Node            —— 实体构造与约束
@@ -689,7 +689,7 @@ public class YatSimulatorTest {
 
     public static void main(String[] args) {
         System.out.println("==========================================");
-        System.out.println(" Yat-CAShed 模拟器单元测试");
+        System.out.println(" Yat-CASched 模拟器单元测试");
         System.out.println("==========================================");
 
         testMetricBoundaries();

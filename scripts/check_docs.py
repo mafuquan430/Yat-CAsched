@@ -47,8 +47,8 @@ SKIP_DIRS = {".git", "classes", "out", "result", "node_modules", "__pycache__", 
 # 归档件的链接基准覆盖：归档文件（相对仓库根） -> 归档前所在的目录（相对仓库根）
 # 归档正文不回填，因此按原目录解析才反映"当时这些链接指向哪里"。
 LINK_BASE_OVERRIDES = {
-    "docs/archive/Yat-CAShed-初赛版实现文档.md": "linux-6.8-main",
-    "docs/archive/Yat-CAShed-决赛版实现文档.md": "report/paper",
+    "docs/archive/Yat-CASched-初赛版实现文档.md": "linux-6.8-main",
+    "docs/archive/Yat-CASched-决赛版实现文档.md": "report/paper",
 }
 
 # 归档件开头有一段**新增的**归档 banner（不是原文），它的链接是按新位置写的。

@@ -1,4 +1,4 @@
-From: Yat-CAShed <noreply@example.com>
+From: Yat-CASched <noreply@example.com>
 Subject: [PATCH] kbuild: fix .gitignore case-folding and Yat test artifacts
 Upstream: linux v6.8 (torvalds)
 
@@ -45,7 +45,7 @@ Upstream: linux v6.8 (torvalds)
  # Rust analyzer configuration
  /rust-project.json
 +
-+# --- Yat_CAShed project ignores ---
++# --- Yat-CASched project ignores ---
 +# Build/test logs and artifacts
 +*.log
 +# 例外：kunit 的 test_data/*.log 是测试输入数据（期望输出快照），

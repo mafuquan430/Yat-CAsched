@@ -6,24 +6,24 @@
 --------
 仓库里历史上出现过 6 种项目名写法：
 
-    Yat-CAShed    Yat_CAShed    Yat_Casched      name-check:ignore
-    Yat-CASCHED   Yat_CAshed    yat_CAShed       name-check:ignore
+    Yat-CASched    Yat-CASched    Yat-CASched      name-check:ignore
+    Yat-CASched   Yat-CASched    yat_casched       name-check:ignore
 
 散文层混用不会让程序出错，所以一直没人修；但它会让人分不清
-"这是同一个项目还是两个"，也让搜索失效（搜 `Yat-CAShed` 漏掉一半）。
+"这是同一个项目还是两个"，也让搜索失效（搜 `Yat-CASched` 漏掉一半）。
 
 规范名
 ------
-`Yat-CAShed`（Yet Another Task CAShed / Cache-Aware Scheduler）。
+`Yat-CASched`（Yat-Cache-Aware Sched）。
 判定依据不是"哪个出现得多"，而是**哪一个与外部不可变标识绑定**：
 
-  * git remote         git@github.com:donotcryok/Yat-CAShed.git
-  * CI badge URL       github.com/mafuquan/Yat-CAShed/actions/...
-  * 论文标题           \\title{Yat-CAShed: ...}（report/原理.tex）
-  * 仓库根目录名       Yat-CAShed/
+  * git remote         git@github.com:donotcryok/Yat-CASched.git
+  * CI badge URL       github.com/mafuquan/Yat-CASched/actions/...
+  * 论文标题           \\title{Yat-CASched: ...}（report/原理.tex）
+  * 仓库根目录名       Yat-CASched/
 
 这三种外部引用（URL / 已发布的论文标题 / 目录名）一旦改动就断链或失真，
-因此它们决定了规范名的唯一合理取值。`Yat-Casched` 只出现在本仓库自己写的  name-check:ignore
+因此它们决定了规范名的唯一合理取值。`Yat-CASched` 只出现在本仓库自己写的  name-check:ignore
 约定文字里，没有外部绑定，属于"可以改"的一方。  name-check:ignore
 
 哪些地方**不**检查
@@ -32,7 +32,7 @@
    改了就不再是"当时那份文档"了。归档前的名字在归档 README 中登记。
 2. `report/`：论文、报告、参考材料与早期草稿。这些是**交付物/写作素材**，
    其中的写法应当随论文定稿统一，而不是被工程门禁反向约束。
-   （论文标题本身就用 `Yat-CAShed`，与规范名一致。）
+   （论文标题本身就用 `Yat-CASched`，与规范名一致。）
 3. `patches/`：由 `scripts/gen_kernel_patches.sh` 生成，属于产物；
    其内容随源文件生成，检查它没有意义，重生成即可。
 4. 二进制与压缩产物：`.pdf` `.pptx` `.docx` `.jar` `.png` 等。
@@ -43,9 +43,9 @@
 --------------
 以下情形**不算违规**，因为其中的写法是被引用的字面量，不是叙述：
 
-  * 出现在 URL 里（`github.com/.../Yat-CAShed`）；
-  * 出现在**已存在的文件名**里（`Yat-CAShed.tex`、`Yat-CAShed.pdf`、
-    `yat_CAshed.pdf`）；
+  * 出现在 URL 里（`github.com/.../Yat-CASched`）；
+  * 出现在**已存在的文件名**里（`Yat-CASched.tex`、`Yat-CASched.pdf`、
+    `yat_casched.pdf`）；
   * 该行含显式标记 `name-check:ignore`。用于「必须列出错误写法才说得清」的
     规则说明行——例如 `CONTRIBUTING.md` §6 的命名规则。**这是逃生舱，不是常规手段**：
     每次使用都应能在 code review 中解释得清，否则就是真的违规。
@@ -63,7 +63,7 @@ import sys
 from pathlib import Path
 
 # 规范名
-CANONICAL = "Yat-CAShed"
+CANONICAL = "Yat-CASched"
 
 # 需要规整的写法（规范名本身不在其中）。
 #
@@ -72,13 +72,18 @@ CANONICAL = "Yat-CAShed"
 # 行级豁免标记：这是 `LINE_ALLOW_SUBSTRINGS` 里 `name-check:ignore`
 # 被设计出来的场景（与 CONTRIBUTING.md §6 的命名规则表同理）。
 VARIANTS = (  # name-check:ignore
-    "Yat_CAShed",       # name-check:ignore
-    "Yat_Casched",      # name-check:ignore
-    "Yat-CASCHED",      # name-check:ignore
-    "Yat_CAshed",       # name-check:ignore
-    "yat_CAShed",       # name-check:ignore
-    "Yat-Casched",      # name-check:ignore
-    "YAT_CASHED",       # name-check:ignore
+    "Yat-CAShed",        # name-check:ignore  少一个 c（历史主力写法）
+    "Yat-CAshed",        # name-check:ignore
+    "Yat_CAShed",        # name-check:ignore
+    "Yat_CASched",       # name-check:ignore
+    "Yat-CASCHED",       # name-check:ignore
+    "Yat-Casched",       # name-check:ignore
+    "yat_cashed",        # name-check:ignore
+    "yat_CAShed",        # name-check:ignore
+    "yat_CAshed",        # name-check:ignore
+    "yat_CASched",       # name-check:ignore
+    "yat-cashed",        # name-check:ignore
+    "YAT_CASHED",        # name-check:ignore
 )
 
 VARIANT_RE = re.compile("|".join(re.escape(v) for v in VARIANTS))
@@ -123,10 +128,10 @@ BINARY_EXT = {
 # 行级白名单：出现这些子串的行豁免
 LINE_ALLOW_SUBSTRINGS = (
     "github.com/",          # URL 里的是仓库名，不可改
-    "Yat-CAShed.tex",       # 已存在的论文主文件名
-    "Yat-CAShed.pdf",       # 已存在的产物名
-    "yat_CAshed.pdf",       # 历史产物名
-    "Yat-CAShed_new.tex",   # 已删除文件的记录（CHANGELOG 历史条目）
+    "Yat-CASched.tex",       # 已存在的论文主文件名
+    "Yat-CASched.pdf",       # 已存在的产物名
+    "yat_casched.pdf",       # 历史产物名
+    "Yat-CASched_new.tex",  # 已删除文件的记录（CHANGELOG 历史条目）
     "name-check:ignore",    # 显式行级豁免（用于必须列举错误写法的规则说明）
 )
 
@@ -194,7 +199,7 @@ def main() -> int:
     print()
     print(f"修法：把上表中的写法改为 `{CANONICAL}`。")
     print("以下情形可豁免（请勿为此修改门禁，而是确认是否真的该改）：")
-    print("  * 指向已存在文件/URL 的字面量（如 Yat-CAShed.tex）—— 文件名不是散文；")
+    print("  * 指向已存在文件/URL 的字面量（如 Yat-CASched.tex）—— 文件名不是散文；")
     print("  * docs/archive/ 下的历史文档正文 —— 归档件保持原样。")
     return 1
 

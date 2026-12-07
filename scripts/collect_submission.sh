@@ -22,7 +22,7 @@ copy() {  # copy <源> <目标名>
 echo "收集结题材料 → $OUT"
 copy "$ROOT/report/submission/大创结题-项目执行情况与研究总结.docx" "01-项目执行情况与研究总结.docx"
 copy "$ROOT/report/submission/大创结题-项目执行情况与研究总结.md"   "01-项目执行情况与研究总结.md"
-copy "$ROOT/report/paper/Yat-CAShed.pdf"                            "02-设计开发文档.pdf"
+copy "$ROOT/report/paper/Yat-CASched.pdf"                            "02-设计开发文档.pdf"
 copy "$ROOT/report/slides/结题答辩.pptx"                            "03-结题答辩.pptx"
 copy "$ROOT/report/slides/结题答辩-讲稿.md"                          "03-结题答辩-讲稿.md"
 copy "$ROOT/soft-copyright/02-源程序/源程序鉴别材料.pdf"             "04-源程序鉴别材料.pdf"

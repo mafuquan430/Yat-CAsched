@@ -189,7 +189,7 @@ sphinx_*/
 # Rust analyzer configuration
 /rust-project.json
 
-# --- Yat_CAShed project ignores ---
+# --- Yat-CASched project ignores ---
 # Build/test logs and artifacts
 *.log
 # 例外：kunit 的 test_data/*.log 是测试输入数据（期望输出快照），

@@ -133,7 +133,7 @@ AJLR 的接管率等指标来自 `debugfs /sys/kernel/debug/yat_casched/stats`�
 
 | # | 列名 | 类型 | 含义 |
 |---|------|------|------|
-| 1 | `Scheduler` | string | `CFS` 或 `Yat-CAShed` |
+| 1 | `Scheduler` | string | `CFS` 或 `Yat-CASched` |
 | 2 | `Thread_ID` | int | 测试线程编号 |
 | 3 | `CPU_Switches` | int | 该线程被迁移/切换的 CPU 次数 |
 | 4 | `Execution_Time` | float | 执行耗时（秒） |
@@ -167,7 +167,7 @@ AJLR 的接管率等指标来自 `debugfs /sys/kernel/debug/yat_casched/stats`�
 
 | 文件名 | 内容 |
 |--------|------|
-| `cpu_switches_comparison.png` | CFS vs Yat-CAShed 的 CPU 切换次数对比 |
+| `cpu_switches_comparison.png` | CFS vs Yat-CASched 的 CPU 切换次数对比 |
 | `execution_time_comparison.png` | 执行时间对比 |
 | `cpu_affinity_comparison.png` | CPU 亲和性得分对比 |
 

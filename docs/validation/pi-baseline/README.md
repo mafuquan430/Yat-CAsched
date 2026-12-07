@@ -19,7 +19,7 @@
 countnegative、cubic、deg2rad、fac、fft、filterbank），每类数十个并发副本，共 10 轮，
 WCET 由每任务 100 次运行取最大值再加 10% 裕度得到。
 
-| 指标 | CFS | Yat-CAshed | 变化 |
+| 指标 | CFS | Yat-CASched | 变化 |
 |---|---|---|---|
 | 平均轮次用时 | 1550.8 ms | 1413.1 ms | **−9.77%** |
 | 每轮节省 | — | 137.7 ms | — |

@@ -1,4 +1,4 @@
-# Yat-CAShed 文档中心
+# Yat-CASched 文档中心
 
 本目录集中管理项目的架构、开发、决策与方向性文档。原始的内核/模拟器/论文文档仍保留在各自模块目录内，此处提供统一索引与新增的工程化文档。
 
@@ -54,8 +54,8 @@
 ### 归档（`docs/archive/`）
 
 - [`archive/README.md`](archive/README.md) — 归档政策与已归档清单
-- [`archive/Yat-CAShed-初赛版实现文档.md`](archive/Yat-CAShed-初赛版实现文档.md) — 初赛版实现（历史）
-- [`archive/Yat-CAShed-决赛版实现文档.md`](archive/Yat-CAShed-决赛版实现文档.md) — 决赛 AJLR 版实现（历史）
+- [`archive/Yat-CASched-初赛版实现文档.md`](archive/Yat-CASched-初赛版实现文档.md) — 初赛版实现（历史）
+- [`archive/Yat-CASched-决赛版实现文档.md`](archive/Yat-CASched-决赛版实现文档.md) — 决赛 AJLR 版实现（历史）
 
 ## 文档维护约定
 
@@ -65,10 +65,10 @@
    已归档到 [`archive/`](archive/README.md)，不再作为事实来源（对应
    [CONFLICT_ANALYSIS.md](CONFLICT_ANALYSIS.md) §7 的版本关系结论）。
 2. **命名**（机械可判定，见 [`CONTRIBUTING.md`](CONTRIBUTING.md) §6）：
-   - **项目名**：统一 `Yat-CAShed`。唯一例外是与外部实体绑定的不可变标识——
-     GitHub 仓库路径（现 `github.com/mafuquan430/Yat-CAshed`，旧地址 `donotcryok/Yat-CAShed` 由 GitHub 重定向）、论文标题、`report/paper/Yat-CAShed.tex`
+   - **项目名**：统一 `Yat-CASched`。唯一例外是与外部实体绑定的不可变标识——
+     GitHub 仓库路径（现 `github.com/mafuquan430/Yat-CASched`，旧地址 `donotcryok/Yat-CASched` 由 GitHub 重定向）、论文标题、`report/paper/Yat-CASched.tex`
      等既有文件名，这些改动会破坏外部链接或构建，故保持原样。
-   - **调度类名（散文）**：写作 `Yat-CAShed 调度类`，或直接引用注册名 `SCHED_YAT_CASCHED`。
+   - **调度类名（散文）**：写作 `Yat-CASched 调度类`，或直接引用注册名 `SCHED_YAT_CASCHED`。
    - **代码标识符**：一律 `yat_casched`（小写下划线）与 `YAT_CASCHED`（宏/策略名），
      由内核既有命名习惯决定，不随项目名调整。
    - `make name-check` 会对**散文层残留**做回归：白名单之外只要出现上表中的

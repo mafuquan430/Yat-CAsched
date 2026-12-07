@@ -1,4 +1,4 @@
-% c:\Users\86157\Desktop\paper\yat_cashed_algorithm.tex
+% c:\Users\86157\Desktop\paper\yat_casched_algorithm.tex
 \documentclass[12pt]{article}
 \usepackage[UTF8]{ctex}
 \usepackage{amsmath}
@@ -10,7 +10,7 @@
 \usepackage{geometry}
 \geometry{a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 
-\title{Yat-CAShed: 基于学习缓存重用性的并行作业多核缓存感知分配算法}
+\title{Yat-CASched: 基于学习缓存重用性的并行作业多核缓存感知分配算法}
 \author{}
 \date{}
 
@@ -20,7 +20,7 @@
 
 \section{算法概述}
 
-Yat-CAShed是一种创新的缓存感知分配算法，专门设计用于多核系统中有向无环图(DAG)任务的高效调度。该算法的核心思想是通过预测模型来估算作业在不同核心上的执行时间加速比，并基于此进行最优的核心分配决策，从而最大化缓存利用率并减少DAG任务的完成时间。
+Yat-CASched是一种创新的缓存感知分配算法，专门设计用于多核系统中有向无环图(DAG)任务的高效调度。该算法的核心思想是通过预测模型来估算作业在不同核心上的执行时间加速比，并基于此进行最优的核心分配决策，从而最大化缓存利用率并减少DAG任务的完成时间。
 
 算法的主要创新在于引入了缓存重用距离(Cache Recency)的概念，通过Cache Recency Profile (CRP)模型来预测作业在特定核心上的执行时间改进情况，实现了系统级别的缓存性能优化。
 
@@ -57,7 +57,7 @@ $$\tau_i = \{G_i = (v_i, E_i), T_i, P_i, w_i\}$$
 
 \subsubsection{缓存重用距离定义}
 
-缓存重用距离是Yat-CAShed算法的核心概念，定义为：
+缓存重用距离是Yat-CASched算法的核心概念，定义为：
 
 $$r(u_j, L_x) = \Delta NoUC(u_{j,v}, u_{j,v-1}, L_x)$$
 
@@ -106,7 +106,7 @@ CRP模型通过测量不同重用距离值下的实际执行时间来学习获�
 
 3. 如果$L_1$缓存未命中，依次检查$L_2$和$L_3$缓存，使用相同方法计算。
 
-Yat-CAShed采用两个核心分配规则：
+Yat-CASched采用两个核心分配规则：
 
 \textbf{最大加速优先(Maximum Speedup First, MSF)}：MSF构建加速表(Speedup Table, SUT)，包含前$\delta$个作业在每个空闲核心上的加速比估算。算法总是将作业$u_j$分配给具有最高$S(\cdot)$值的可用核心$\lambda_k$。
 
@@ -124,7 +124,7 @@ $$Imp(u_j, \lambda_k) = \sum_{\forall u_x \in H(\lambda_k)} (S(u_x, \lambda_k, H
 \subsubsection{算法实现流程}
 
 \begin{algorithm}
-\caption{Yat-CAShed在线分配算法}
+\caption{Yat-CASched在线分配算法}
 \begin{algorithmic}[1]
 \REQUIRE $Q_{ready}$, $\Lambda^*$, $H$, $CRP$
 \STATE $Q_{sched} = sort(Q_{ready}).first(||\Lambda^*||)$
@@ -149,7 +149,7 @@ $$Imp(u_j, \lambda_k) = \sum_{\forall u_x \in H(\lambda_k)} (S(u_x, \lambda_k, H
 \end{algorithmic}
 \end{algorithm}
 
-Yat-CAShed算法在每个调度点执行以下步骤：
+Yat-CASched算法在每个调度点执行以下步骤：
 
 1. \textbf{作业识别}：根据调度顺序和空闲核心数量确定待分派作业集合$Q_{sched}$
 
@@ -167,6 +167,6 @@ Yat-CAShed算法在每个调度点执行以下步骤：
 
 算法的时间复杂度为$O(m^2 + m \times (m \times n))$，其中$m$为系统核心数量，$n$为单个核心上检查的最大作业数量。算法维护分配历史表$H$来跟踪已分配作业的指定核心，并通过预定义的预测模型而非复杂的在线计算来保证效率。
 
-通过这种机制，Yat-CAShed算法能够在运行时动态优化作业到核心的分配，最大化缓存利用率，从而显著减少DAG任务的完成时间并提高系统整体吞吐量。
+通过这种机制，Yat-CASched算法能够在运行时动态优化作业到核心的分配，最大化缓存利用率，从而显著减少DAG任务的完成时间并提高系统整体吞吐量。
 
 \end{document}

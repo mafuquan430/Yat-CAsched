@@ -43,9 +43,9 @@
 
 ```bash
 mkdir -p ~/soft-copyright-submit
-cp /root/LAB_ungraduate/Yat-CAshed/soft-copyright/02-源程序/源程序鉴别材料.pdf \
+cp /root/LAB_ungraduate/Yat-CASched/soft-copyright/02-源程序/源程序鉴别材料.pdf \
    ~/soft-copyright-submit/源程序鉴别材料.pdf
-cp /root/LAB_ungraduate/Yat-CAshed/soft-copyright/03-说明书/说明书.pdf \
+cp /root/LAB_ungraduate/Yat-CASched/soft-copyright/03-说明书/说明书.pdf \
    ~/soft-copyright-submit/说明书.pdf
 ```
 
@@ -56,7 +56,7 @@ cp /root/LAB_ungraduate/Yat-CAshed/soft-copyright/03-说明书/说明书.pdf \
 ### 3.1 跑机械核验（2 分钟）
 
 ```bash
-cd /root/LAB_ungraduate/Yat-CAshed/soft-copyright/05-核验
+cd /root/LAB_ungraduate/Yat-CASched/soft-copyright/05-核验
 python3 check_materials.py
 ```
 
@@ -75,7 +75,7 @@ python3 check_materials.py
 改完重新编译：
 
 ```bash
-cd /root/LAB_ungraduate/Yat-CAshed/soft-copyright/03-说明书
+cd /root/LAB_ungraduate/Yat-CASched/soft-copyright/03-说明书
 latexmk -xelatex 说明书.tex
 python3 ../05-核验/check_materials.py   # 确认页数仍在 15–30
 ```
@@ -117,8 +117,8 @@ python3 ../05-核验/check_materials.py   # 确认页数仍在 15–30
 
 按 `01-申请表/申请表字段与功能描述.md` 逐项照抄。几个容易卡住的地方：
 
-1. **软件全称**直接粘贴：`Yat-CAShed 缓存感知调度软件`
-   （注意是中文全角括号外的半角空格；不要写成“Yat-CAShed缓存感知调度软件V1.0”）
+1. **软件全称**直接粘贴：`Yat-CASched 缓存感知调度软件`
+   （注意是中文全角括号外的半角空格；不要写成“Yat-CASched缓存感知调度软件V1.0”）
 2. **版本号**：`V1.0`
 3. **主要功能与技术特点**：粘贴该文件第二节正文（1244 字符）。
    ⚠️ **粘贴后先删掉所有换行**，让系统字数统计与你的显示一致；若提示超长，删最后两段。
@@ -183,7 +183,7 @@ python3 ../05-核验/check_materials.py   # 确认页数仍在 15–30
 | 现象 | 原因 | 处置 |
 |---|---|---|
 | 不予受理：材料不全 | 少了签章页或身份证明 | 补齐后重新提交，受理号会变 |
-| 补正：软件名称不一致 | 申请表写“Yat-CAShed 调度软件”，页眉写“Yat-CAShed 缓存感知调度软件” | 三处改成同一串，重新生成 PDF |
+| 补正：软件名称不一致 | 申请表写“Yat-CASched 调度软件”，页眉写“Yat-CASched 缓存感知调度软件” | 三处改成同一串，重新生成 PDF |
 | 补正：源程序页数不足 | 只交了 30 页，或每页不足 50 行 | 用 `gen_source_pdf.py` 重新生成（已固定 55 行/页） |
 | 补正：说明书过于简单 | 页数 < 15，或缺功能说明 | 现有 21 页已满足；若删减注意不要低于 15 |
 | 补正：功能描述与代码不符 | 描述里写了代码中没有的模块 | 只写代码里真实存在的功能（本文已按实际实现写） |

@@ -1,13 +1,13 @@
-# Yat-CAShed 项目架构
+# Yat-CASched 项目架构
 
-> Yat-CAShed（Yet Another Task Cache-Aware Scheduler）是一个面向多核 Linux 系统的缓存感知任务调度项目，
+> Yat-CASched（Yat-Cache-Aware Sched）是一个面向多核 Linux 系统的缓存感知任务调度项目，
 > 覆盖「内核调度器实现 → 用户态测试 → 算法模拟器 → 实验可视化 → 论文」的完整研究链路。
 
 ## 1. 仓库组成
 
 ```
-Yat-CAShed/
-├── linux-6.8-main/     # Linux 6.8 内核源码 + Yat-CAShed 调度类（约 1.6G，含完整内核树）
+Yat-CASched/
+├── linux-6.8-main/     # Linux 6.8 内核源码 + Yat-CASched 调度类（约 1.6G，含完整内核树）
 ├── simulator/          # Java 缓存感知调度算法模拟器（约 78M，绝大部分为 lib/*.jar）
 ├── report/             # 论文 LaTeX、参考 PDF、分析笔记（约 43M）
 ├── docs/               # ★ 新增：统一文档中心
@@ -243,7 +243,7 @@ Linux / macOS / WSL / Git-Bash 均可直接使用；Windows 亦可用 [`build.ba
 | P1 | 合并冲突（10 处） | [`yat_casched.c`](../linux-6.8-main/kernel/sched/yat_casched.c) | ✅ 已按路线 A 解决 |
 | P2 | 历史遗留的 `yat_global_pool_*` 声明已从接口中移除 | `yat_casched.h` | ✅ 已清理 |
 | P3 | `sched.h` 重复 `#include <linux/sched/yat_casched.h>` | `sched.h:23` 与 `:76` | ✅ 修复 |
-| P4 | 空源文件 | `boot_test_scripts/yat_scheduler_test.c`、`test_simple_history_validation.c`、`report/paper/Yat-CAShed_new.tex` | ✅ 清理 |
+| P4 | 空源文件 | `boot_test_scripts/yat_scheduler_test.c`、`test_simple_history_validation.c`、`report/paper/Yat-CASched_new.tex` | ✅ 清理 |
 | P5 | 实现文档重复分叉 | 内核目录 vs `report/paper` | ✅ 已归档收敛到 [`docs/archive/`](archive/README.md) |
 | P6 | 模拟器构建脚本仅支持 Windows | `simulator/Makefile` | ✅ 已改写为跨平台 GNU Make |
 | P7 | 缺少 LICENSE / CONTRIBUTING / CI / .editorconfig | 仓库根 | ✅ 新增 |
@@ -268,5 +268,5 @@ Linux / macOS / WSL / Git-Bash 均可直接使用；Windows 亦可用 [`build.ba
 | 问题 | 处理结果 |
 |------|----------|
 | 两份「完整实现文档」分叉 | ✅ 已 `git mv` 到 [`docs/archive/`](archive/README.md)，加归档 banner，正文不改以保留历史真实性。当前事实来源是 `yat_casched.c` / `yat_casched.h` / 本文件 / `CHANGELOG.md`。 |
-| 项目名多种写法并存 | ✅ 规范名定为 **`Yat-CAShed`**（依据：与 git remote、CI badge、论文标题、既有 `report/paper/Yat-CAShed.tex` 等外部不可变标识绑定）。补齐机械门禁 [`scripts/check_names.py`](../scripts/check_names.py)（`make name-check`），散文层残留可回归。内核代码标识符（`yat_casched`、`SCHED_YAT_CASCHED`）是独立命名空间，**不跟显示名**。 |
+| 项目名多种写法并存 | ✅ 规范名定为 **`Yat-CASched`**（依据：与 git remote、CI badge、论文标题、既有 `report/paper/Yat-CASched.tex` 等外部不可变标识绑定）。补齐机械门禁 [`scripts/check_names.py`](../scripts/check_names.py)（`make name-check`），散文层残留可回归。内核代码标识符（`yat_casched`、`SCHED_YAT_CASCHED`）是独立命名空间，**不跟显示名**。 |
 | LICENSE 对模拟器/文档未明确 | ✅ 见 [`LICENSE`](../LICENSE)：内核新增/修改文件 GPL-2.0；模拟器与本项目自有文档明确为「学术研究与教学使用，保留所有权利」，与第三方素材区分开。 |

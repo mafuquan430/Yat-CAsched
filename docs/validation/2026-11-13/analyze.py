@@ -3,8 +3,8 @@
 import csv, glob, math, os
 from collections import defaultdict
 
-SIM = "/root/LAB_ungraduate/Yat-CAshed/simulator/result"
-ARCH = "/root/LAB_ungraduate/Yat-CAshed/docs/validation/2026-10-24"
+SIM = "/root/LAB_ungraduate/Yat-CASched/simulator/result"
+ARCH = "/root/LAB_ungraduate/Yat-CASched/docs/validation/2026-10-24"
 
 def load(path):
     rows = []

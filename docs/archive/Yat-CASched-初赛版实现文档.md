@@ -1,8 +1,8 @@
-# Yat_Casched开发文档
+# Yat-CASched开发文档
 
 > **⚠️ 归档文档（历史版本，非当前事实来源）。**
 >
-> 本文档描述的是**初赛版**实现（原位置 `linux-6.8-main/Yat_Casched开发文档.md`）。
+> 本文档描述的是**初赛版**实现（原位置 `linux-6.8-main/Yat-CASched开发文档.md`）。
 > 当前离线代码主线为**决赛 AJLR 版**，实际行为请以
 > [`yat_casched.c`](../../linux-6.8-main/kernel/sched/yat_casched.c)、
 > [`yat_casched.h`](../../linux-6.8-main/include/linux/sched/yat_casched.h) 与
@@ -38,7 +38,7 @@
 
 ### 设计理念
 
-`Yat_Casched`（Yet Another Task Cache-Aware Scheduler）调度器基于"**局部性优先，全局平衡**"的设计理念：
+`Yat-CASched`（Yat-Cache-Aware Sched）调度器基于"**局部性优先，全局平衡**"的设计理念：
 
 1. **短期局部性优先**：在短时间窗口内，优先保持任务在原有CPU核心上运行
 2. **长期全局平衡**：在较长时间尺度上，确保系统负载的合理分布
@@ -141,11 +141,11 @@ Load_Balance(cpu_i) = 1 / (1 + normalized_load(cpu_i))
 w₁ + w₂ = 1, 权重根据系统状态动态调整
 ```
 
-### Yat_Casched的技术创新
+### Yat-CASched的技术创新
 
 #### 1. 简化高效的缓存感知算法
 
-不同于复杂的多参数优化模型，Yat_Casched采用了"简化优先，效果导向"的设计哲学：
+不同于复杂的多参数优化模型，Yat-CASched采用了"简化优先，效果导向"的设计哲学：
 
 **初赛核心策略**：优先将任务调度回其上次运行的CPU核心
 
@@ -165,7 +165,7 @@ w₁ + w₂ = 1, 权重根据系统状态动态调整
 
 #### 3. 动态平衡机制
 
-Yat_Casched实现了缓存亲和性与负载均衡的智能权衡：
+Yat-CASched实现了缓存亲和性与负载均衡的智能权衡：
 
 **短期策略**（≤ 10ms）：缓存亲和性优先
 - 强制保持任务在原CPU，即使负载稍高
@@ -198,7 +198,7 @@ static int select_cpu(struct task_struct *p, int prev_cpu) {
 
 #### 主要设计特点
 
-Yat_Casched的设计体现了从复杂理论到实用系统的转化：
+Yat-CASched的设计体现了从复杂理论到实用系统的转化：
 
 1. **理论简化**：将复杂的多变量优化问题简化为二元决策
 2. **工程实用**：在保持性能收益的同时确保系统稳定性
@@ -284,10 +284,10 @@ make clean
 
 ```kconfig
 config SCHED_CLASS_YAT_CASCHED
-    bool "Yat_Casched scheduling class"
+    bool "Yat-CASched scheduling class"
     default y
     help
-      Enable the Yat_Casched scheduling class. This scheduler
+      Enable the Yat-CASched scheduling class. This scheduler
       provides cache-aware CPU affinity optimization by preferring 
       to keep tasks on their last used CPU, improving cache locality
       and system performance.
@@ -524,7 +524,7 @@ grep -r "CONFIG_SCHED_CLASS_YAT_CASCHED" include/ kernel/
 struct rq;
 struct task_struct;
 
-/* Yat_Casched任务调度实体 */
+/* Yat-CASched任务调度实体 */
 struct sched_yat_casched_entity {
     u64 vruntime;                   /* 虚拟运行时间 */
     int last_cpu;                   /* 上次运行的CPU */
@@ -533,7 +533,7 @@ struct sched_yat_casched_entity {
     struct list_head run_list;      /* 运行队列链表 */
 };
 
-/* Yat_Casched运行队列 */
+/* Yat-CASched运行队列 */
 struct yat_casched_rq {
     struct list_head queue;         /* 任务队列 */
     unsigned int nr_running;        /* 运行任务数 */
@@ -816,17 +816,17 @@ gcc -O2 -o verify_real_scheduling verify_real_scheduling.c
 
 ### 关键测试结果
 
-根据标准化测试流程，Yat_Casched 调度器展现出以下优势：
+根据标准化测试流程，Yat-CASched 调度器展现出以下优势：
 
 #### CPU切换次数减少
 ```
-Total CPU Switches: CFS: 92.2, Yat_Casched: 65.2
+Total CPU Switches: CFS: 92.2, Yat-CASched: 65.2
 Reduction: 29.3%
 ```
 
 #### 执行性能提升
 ```
-Average Execution Time: CFS: 1.255 s, Yat_Casched: 1.228 s
+Average Execution Time: CFS: 1.255 s, Yat-CASched: 1.228 s
 Performance improvement: 2.2%
 ```
 
@@ -856,7 +856,7 @@ python3 visualize_results.py
 
 ### 测试结论
 
-实验证明 Yat_Casched 调度器：
+实验证明 Yat-CASched 调度器：
 - **有效减少任务迁移**：29.3%的CPU切换减少直接体现缓存感知策略
 - **稳定提升性能**：2.2%的执行时间改善证明缓存亲和性价值
 - **兼顾负载均衡**：在保持缓存热度的同时维持系统整体平衡
@@ -867,7 +867,7 @@ python3 visualize_results.py
 
 ## 9. 项目总结
 
-本项目实现了一个简洁高效的缓存感知调度器 Yat_Casched，核心创新点如下：
+本项目实现了一个简洁高效的缓存感知调度器 Yat-CASched，核心创新点如下：
 
 - 采用10ms缓存热度时间窗口，兼顾缓存亲和性与负载均衡
 - 设计了 last_cpu 机制，极大减少了不必要的任务迁移

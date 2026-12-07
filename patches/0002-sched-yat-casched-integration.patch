@@ -1,4 +1,4 @@
-From: Yat-CAShed <noreply@example.com>
+From: Yat-CASched <noreply@example.com>
 Subject: [PATCH] sched: wire YAT_CASCHED into core, uapi, init and linker sections
 Upstream: linux v6.8 (torvalds)
 
@@ -9,7 +9,7 @@ Upstream: linux v6.8 (torvalds)
   * used to determine the order of the priority of each sched class in
   * relation to each other.
 + *
-+ * NOTE: the Yat_CASched class is only emitted when it is configured in.
++ * NOTE: the Yat-CASched class is only emitted when it is configured in.
 + * Keeping the slot conditional means an ordering mistake can only ever
 + * come from an explicit edit of this file, and sched_init() re-checks the
 + * resulting order at boot (see kernel/sched/core.c) so a mistake panics
@@ -41,7 +41,7 @@ Upstream: linux v6.8 (torvalds)
  #include <asm/kmap_size.h>
 -
 +/*
-+ * Yat_CASched: struct sched_yat_casched_entity is embedded in task_struct
++ * Yat-CASched: struct sched_yat_casched_entity is embedded in task_struct
 + * below, so the full definition (not just a forward declaration) must be
 + * visible here. kernel/sched/sched.h includes the same header, which is
 + * harmless because it is guarded, but this is the only *required* site.
@@ -80,11 +80,11 @@ Upstream: linux v6.8 (torvalds)
  	  If in doubt, use the default value.
  
 +config SCHED_CLASS_YAT_CASCHED
-+	bool "Yat_CASched cache-aware scheduling class"
++	bool "Yat-CASched cache-aware scheduling class"
 +	depends on SMP
 +	default n
 +	help
-+	  Enable the Yat_CASched scheduling class (SCHED_YAT_CASCHED, policy
++	  Enable the Yat-CASched scheduling class (SCHED_YAT_CASCHED, policy
 +	  number 8), an experimental cache-aware scheduling class built around
 +	  job/DAG level placement instead of per-task placement.
 +
@@ -274,7 +274,7 @@ Upstream: linux v6.8 (torvalds)
  	p->rt.on_list		= 0;
  
 +#ifdef CONFIG_SCHED_CLASS_YAT_CASCHED
-+	/* Initialize Yat-CAShed scheduling entity */
++	/* Initialize Yat-CASched scheduling entity */
 +	INIT_LIST_HEAD(&p->yat_casched.run_list);
 +	p->yat_casched.vruntime = 0;
 +	p->yat_casched.slice = 0;
@@ -395,16 +395,16 @@ Upstream: linux v6.8 (torvalds)
  	/* Make sure the linker didn't screw up */
 +#ifdef CONFIG_SCHED_CLASS_YAT_CASCHED
 +	/*
-+	 * The Yat_CASched class is injected into SCHED_DATA between fair and
++	 * The Yat-CASched class is injected into SCHED_DATA between fair and
 +	 * idle. If that placement is ever broken the class priority order
 +	 * silently inverts, and the resulting symptoms (tasks never running,
 +	 * or idle losing to a normal task) are extremely hard to trace back
 +	 * to the linker script. Fail loudly, naming the offending neighbour.
 +	 */
 +	if (unlikely(&yat_casched_sched_class != &fair_sched_class + 1))
-+		panic("sched: Yat_CASched sched_class must directly FOLLOW fair_sched_class; check YAT_CASCHED_SCHED_CLASS placement in SCHED_DATA (include/asm-generic/vmlinux.lds.h)\n");
++		panic("sched: Yat-CASched sched_class must directly FOLLOW fair_sched_class; check YAT_CASCHED_SCHED_CLASS placement in SCHED_DATA (include/asm-generic/vmlinux.lds.h)\n");
 +	if (unlikely(&idle_sched_class != &yat_casched_sched_class + 1))
-+		panic("sched: Yat_CASched sched_class must directly PRECEDE idle_sched_class; check YAT_CASCHED_SCHED_CLASS placement in SCHED_DATA (include/asm-generic/vmlinux.lds.h)\n");
++		panic("sched: Yat-CASched sched_class must directly PRECEDE idle_sched_class; check YAT_CASCHED_SCHED_CLASS placement in SCHED_DATA (include/asm-generic/vmlinux.lds.h)\n");
 +	BUG_ON(&fair_sched_class != &rt_sched_class + 1 ||
 +	       &rt_sched_class   != &dl_sched_class + 1);
 +#else

@@ -8,7 +8,7 @@
 #include <linux/tracepoint.h>
 
 /*
- * Yat_CASched 可观测性接口
+ * Yat-CASched 可观测性接口
  *
  * 为什么必须用 tracepoint 而不是 printk：
  *   调度类的 enqueue/dequeue/pick_next_task/balance 全部跑在持 rq_lock、

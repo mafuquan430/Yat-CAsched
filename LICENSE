@@ -1,4 +1,4 @@
-Yat-CAShed 项目许可说明
+Yat-CASched 项目许可说明
 =========================
 
 本项目由多个部分组成，各部分适用不同的许可条款。**三部分的授权互相独立**，
@@ -70,8 +70,8 @@ Foundation 所有，遵循 Apache License 2.0，**不受本节约束**。
 
 - **允许**：为学术研究、教学与同行评议目的而阅读、复制、引用，包括在论文中
   引用其文字或图表。
-- **要求**：引用或转载时须注明出处（项目名 `Yat-CAShed` + 仓库地址
-  `https://github.com/donotcryok/Yat-CAShed`）。
+- **要求**：引用或转载时须注明出处（项目名 `Yat-CASched` + 仓库地址
+  `https://github.com/donotcryok/Yat-CASched`）。
 - **需授权**：整篇转载、收录进文集、或用于商业出版物，须事先取得书面许可。
 - **例外**：`docs/archive/` 下的归档文档是历史快照，同样适用本节；其内容可能
   与当前实现不一致，引用时请以当前代码为准。
@@ -93,4 +93,4 @@ Foundation 所有，遵循 Apache License 2.0，**不受本节约束**。
 5. 许可相关疑问
 ---------------
 如对上述条款有疑问，或需要商业使用 / 重新发布的授权，请在仓库中提出 issue
-（`https://github.com/donotcryok/Yat-CAShed/issues`）说明用途。
+（`https://github.com/donotcryok/Yat-CASched/issues`）说明用途。

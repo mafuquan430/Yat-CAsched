@@ -2,7 +2,7 @@
 
 本文件是**可照着敲的**操作清单：从「改完代码」到「拿到可信数据」再到「提交」。
 架构与设计理由见 [`ARCHITECTURE.md`](ARCHITECTURE.md)，任务清单见 [`ROADMAP.md`](ROADMAP.md)，
-所有命令都在仓库根目录 `Yat-CAShed/` 下执行（除特别标注 `cd` 的步骤）。
+所有命令都在仓库根目录 `Yat-CASched/` 下执行（除特别标注 `cd` 的步骤）。
 
 > 约定：命令块中的 `$` 表示普通 shell 提示符，不要复制。所有内核命令都假定已配置
 > `CONFIG_SCHED_CLASS_YAT_CASCHED=y`（仓库内的 `linux-6.8-main/.config` 已就位）。

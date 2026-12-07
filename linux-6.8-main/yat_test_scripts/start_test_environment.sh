@@ -1,6 +1,6 @@
 ig#!/bin/bash
 #
-# 一键启动「交互式」Yat-CAShed 测试环境（进 shell 手动跑命令、看 proc/debugfs）。
+# 一键启动「交互式」Yat-CASched 测试环境（进 shell 手动跑命令、看 proc/debugfs）。
 #
 # 注意与 compare_cfs_vs_yat.sh 的分工：
 #   - 本脚本 = 交互式探索，guest 里手动敲命令；
@@ -23,7 +23,7 @@ set -u
 
 SMP="${SMP:-4}"
 
-echo "=== Yat-CAShed 测试环境（交互式） ==="
+echo "=== Yat-CASched 测试环境（交互式） ==="
 echo ""
 
 # 自动定位内核源码根目录（本脚本位于 <内核根>/yat_test_scripts）

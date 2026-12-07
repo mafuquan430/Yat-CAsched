@@ -16,9 +16,9 @@ import re
 import subprocess
 import sys
 
-ROOT = "/root/LAB_ungraduate/Yat-CAshed"
+ROOT = "/root/LAB_ungraduate/Yat-CASched"
 OUT = os.path.join(ROOT, "soft-copyright", "02-源程序")
-SOFTWARE = "Yat-CAShed 缓存感知调度软件"
+SOFTWARE = "Yat-CASched 缓存感知调度软件"
 VERSION = "V1.0"
 LINES_PER_PAGE = 55
 PAGES_EACH_SIDE = 30

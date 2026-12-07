@@ -1,8 +1,8 @@
-# Yat_Casched_完整实现文档
+# Yat-CASched_完整实现文档
 
 > **⚠️ 归档文档（历史版本，非当前事实来源）。**
 >
-> 本文档描述的是**决赛 AJLR 版**的实现（原位置 `report/paper/Yat_Casched_完整实现文档.md`），
+> 本文档描述的是**决赛 AJLR 版**的实现（原位置 `report/paper/Yat-CASched_完整实现文档.md`），
 > 与当前主线思路一致，但正文是当时的快照：后续 A5 轮次已删除未被使用的
 > `per_cpu_last_ts[NR_CPUS]` 与 `rq->yat_casched.history_tables`，并为锁加了
 > `_irqsave` 变体，**这些变化未回填到本文档**。
@@ -40,7 +40,7 @@
 
 ### 设计理念
 
-`Yat_Casched`（Yet Another Task Cache-Aware Scheduler）调度器基于"**局部性优先，全局平衡**"的设计理念：
+`Yat-CASched`（Yat-Cache-Aware Sched）调度器基于"**局部性优先，全局平衡**"的设计理念：
 
 1. **短期局部性优先**：在短时间窗口内，优先保持任务在原有CPU核心上运行
 2. **长期全局平衡**：在较长时间尺度上，确保系统负载的合理分布
@@ -143,11 +143,11 @@ Load_Balance(cpu_i) = 1 / (1 + normalized_load(cpu_i))
 w₁ + w₂ = 1, 权重根据系统状态动态调整
 ```
 
-### Yat_Casched的技术创新
+### Yat-CASched的技术创新
 
 #### 1. 简化高效的缓存感知算法
 
-不同于复杂的多参数优化模型，Yat_Casched采用了"简化优先，效果导向"的设计哲学：
+不同于复杂的多参数优化模型，Yat-CASched采用了"简化优先，效果导向"的设计哲学：
 
 **初赛核心策略**：优先将任务调度回其上次运行的CPU核心
 
@@ -167,7 +167,7 @@ w₁ + w₂ = 1, 权重根据系统状态动态调整
 
 #### 3. 动态平衡机制
 
-Yat_Casched实现了缓存亲和性与负载均衡的智能权衡：
+Yat-CASched实现了缓存亲和性与负载均衡的智能权衡：
 
 **短期策略**（≤ 10ms）：缓存亲和性优先
 - 强制保持任务在原CPU，即使负载稍高
@@ -200,7 +200,7 @@ static int select_cpu(struct task_struct *p, int prev_cpu) {
 
 #### 主要设计特点
 
-Yat_Casched的设计体现了从复杂理论到实用系统的转化：
+Yat-CASched的设计体现了从复杂理论到实用系统的转化：
 
 1. **理论简化**：将复杂的多变量优化问题简化为二元决策
 2. **工程实用**：在保持性能收益的同时确保系统稳定性
@@ -286,10 +286,10 @@ make clean
 
 ```kconfig
 config SCHED_CLASS_YAT_CASCHED
-    bool "Yat_Casched scheduling class"
+    bool "Yat-CASched scheduling class"
     default y
     help
-      Enable the Yat_Casched scheduling class. This scheduler
+      Enable the Yat-CASched scheduling class. This scheduler
       provides cache-aware CPU affinity optimization by preferring 
       to keep tasks on their last used CPU, improving cache locality
       and system performance.
@@ -502,7 +502,7 @@ grep -r "CONFIG_SCHED_CLASS_YAT_CASCHED" include/ kernel/
 
 ## 调度器核心实现
 
-成功完成内核集成和编译配置后，我们开始实现Yat_Casched调度器的核心逻辑。为了便于理解和分步实现，我们首先提供一个基础的空调度版本，然后逐步添加缓存感知功能。
+成功完成内核集成和编译配置后，我们开始实现Yat-CASched调度器的核心逻辑。为了便于理解和分步实现，我们首先提供一个基础的空调度版本，然后逐步添加缓存感知功能。
 
 ### 空调度版本（基础框架）
 
@@ -772,7 +772,7 @@ DEFINE_SCHED_CLASS(yat_casched) = {
 
 ## 最终代码版本
 
-这里提供完整的Yat_Casched调度器代码，包含当前实现的所有缓存感知功能：
+这里提供完整的Yat-CASched调度器代码，包含当前实现的所有缓存感知功能：
 
 ### include/linux/sched/yat_casched.h
 
@@ -786,7 +786,7 @@ DEFINE_SCHED_CLASS(yat_casched) = {
 struct rq;
 struct task_struct;
 
-/* Yat_Casched任务调度实体 */
+/* Yat-CASched任务调度实体 */
 struct sched_yat_casched_entity {
     u64 vruntime;                   /* 虚拟运行时间 */
     int last_cpu;                   /* 上次运行的CPU */
@@ -795,7 +795,7 @@ struct sched_yat_casched_entity {
     struct list_head run_list;      /* 运行队列链表 */
 };
 
-/* Yat_Casched运行队列 */
+/* Yat-CASched运行队列 */
 struct yat_casched_rq {
     struct list_head queue;         /* 任务队列 */
     unsigned int nr_running;        /* 运行任务数 */
@@ -1015,10 +1015,10 @@ case SCHED_YAT_CASCHED:
 #### init/Kconfig
 ```kconfig
 config SCHED_CLASS_YAT_CASCHED
-    bool "Yat_Casched cache-aware scheduler"
+    bool "Yat-CASched cache-aware scheduler"
     default n
     help
-      Enable the Yat_Casched cache-aware scheduler.
+      Enable the Yat-CASched cache-aware scheduler.
       This scheduler optimizes CPU cache utilization by keeping
       tasks on the same CPU when their cache is still hot.
 ```
@@ -1044,15 +1044,15 @@ void* test_task(void* arg) {
     int thread_id = *(int*)arg;
     struct sched_param param = {.sched_priority = 0};
     
-    printf("Thread %d: Setting Yat_Casched policy\n", thread_id);
+    printf("Thread %d: Setting Yat-CASched policy\n", thread_id);
     
     if (sched_setscheduler(0, SCHED_YAT_CASCHED, &param) == -1) {
-        printf("Thread %d: Failed to set Yat_Casched policy: %s\n", 
+        printf("Thread %d: Failed to set Yat-CASched policy: %s\n", 
                thread_id, strerror(errno));
         return NULL;
     }
     
-    printf("Thread %d: Successfully set to Yat_Casched policy\n", thread_id);
+    printf("Thread %d: Successfully set to Yat-CASched policy\n", thread_id);
     
     /* 执行一些CPU密集型工作 */
     for (int i = 0; i < 1000000; i++) {
@@ -1069,7 +1069,7 @@ int main() {
     pthread_t threads[NUM_THREADS];
     int thread_ids[NUM_THREADS];
     
-    printf("=== Yat_Casched Scheduler Test ===\n");
+    printf("=== Yat-CASched Scheduler Test ===\n");
     printf("Creating %d test threads...\n", NUM_THREADS);
     
     for (int i = 0; i < NUM_THREADS; i++) {
@@ -1119,7 +1119,7 @@ gcc -o test_yat_casched test_yat_casched.c -lpthread
 
 ### 性能测试方法
 
-我们设计了专门的测试程序来验证Yat_Casched调度器的性能表现：
+我们设计了专门的测试程序来验证Yat-CASched调度器的性能表现：
 
 1. **并发任务测试**: 4个CPU密集型进程同时运行
 2. **缓存敏感性**: 频繁访问相同数据集，测试缓存利用率
@@ -1143,7 +1143,7 @@ make test
 
 详细测试结果显示（见上方测试结果截图）：
 - CFS调度器平均上下文切换次数较高
-- Yat_Casched显著减少了不必要的上下文切换
+- Yat-CASched显著减少了不必要的上下文切换
 - **改进效果**: 见test_visualization/目录中的详细数据
 
 #### 2. 缓存命中率提升
@@ -1194,7 +1194,7 @@ python3 visualize_results.py
 
 ### 测试结论
 
-综合测试结果表明，Yat_Casched调度器在以下方面取得了显著改进：
+综合测试结果表明，Yat-CASched调度器在以下方面取得了显著改进：
 
 1. **缓存感知效果显著**: 通过智能的缓存热度管理，有效提高了缓存利用率
 2. **系统开销降低**: 减少了不必要的任务迁移和上下文切换
@@ -1209,7 +1209,7 @@ python3 visualize_results.py
 
 ### 项目成果
 
-通过这个项目，我们成功实现了一个名为Yat_Casched的缓存感知调度器，主要成果包括：
+通过这个项目，我们成功实现了一个名为Yat-CASched的缓存感知调度器，主要成果包括：
 
 #### 1. 技术实现成果
 

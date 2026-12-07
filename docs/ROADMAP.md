@@ -1,4 +1,4 @@
-# Yat-CAShed 改进与开发方向（Roadmap）
+# Yat-CASched 改进与开发方向（Roadmap）
 
 > 本文给出从「当前状态」到「工程化、可复现、可发表」的几个明确方向，按优先级与投入分层。
 > 其中 **P0** 为阻断性问题，必须先解决才能继续。
@@ -420,7 +420,7 @@ smp=4，kernel #14）：
 
 ## 3. 方向 C：文档与仓库治理（P1）
 
-- ✅ **统一命名**：规范名定为 **`Yat-CAShed`**（依据外部不可变标识：git remote、CI badge、论文标题、`report/paper/Yat-CAShed.tex`）。
+- ✅ **统一命名**：规范名定为 **`Yat-CASched`**（依据外部不可变标识：git remote、CI badge、论文标题、`report/paper/Yat-CASched.tex`）。
   已清理散文层残留，并新增机械门禁 [`scripts/check_names.py`](../scripts/check_names.py)（`make name-check`）。
   内核代码标识符（`yat_casched`、`SCHED_YAT_CASCHED`）是独立命名空间，不跟显示名。
 - ✅ **单一事实来源**：两份“完整实现文档”已 `git mv` 到 [`docs/archive/`](archive/README.md)，
