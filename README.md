@@ -185,7 +185,6 @@ make -C simulator run         # 全量实验（100 用例）+ 可视化
 
 - [`report/paper/`](report/paper)：毕业论文 LaTeX 源码（`Yat-CAShed.tex` 等章节文件）
 - 参考论文：AJLR（RTNS'23）、Cache-Aware Allocation of Parallel Jobs on Multi-cores
-- [`report/prompt_md/`](report/prompt_md)：分析与计划笔记
 - 初赛版/决赛版**历史**实现文档：[`docs/archive/`](docs/archive)（不再是事实来源）
 
 ## 构建与测试（内核部分）

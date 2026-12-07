@@ -50,8 +50,6 @@
 ### 论文与资料（`report/`）
 
 - [`paper/`](../report/paper/) — 毕业论文 LaTeX 源码
-- [`prompt_md/ajlr_paper_analysis.md`](../report/prompt_md/ajlr_paper_analysis.md) — AJLR 论文核心思想解析
-- [`prompt_md/plan.md`](../report/prompt_md/plan.md) — 决赛版最小化实现方案
 
 ### 归档（`docs/archive/`）
 
