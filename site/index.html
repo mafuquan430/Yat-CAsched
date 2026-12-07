@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yat-CASched · 面向多核实时系统的轻量化缓存感知调度</title>
+<meta name="description" content="Yat-CASched 是一个接入 Linux 6.8 sched_class 框架的缓存感知调度类：同负载下跨核迁移 16.0 次降至 2.2 次，L1 命中率 87.3% 提升至 91.7%，TacleBench 平均轮次用时下降 9.77%。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav">
+    <span class="brand">Yat&#8209;CASched</span>
+    <div class="nav-links">
+      <a href="#problem">问题</a>
+      <a href="#theory">原理</a>
+      <a href="#design">设计</a>
+      <a href="#results">结果</a>
+      <a href="#review">复盘</a>
+      <a class="nav-cta" href="https://github.com/mafuquan430/Yat-CAshed">GitHub</a>
+    </div>
+  </nav>
+
+  <div class="hero-inner">
+    <p class="eyebrow">Linux 6.8 · sched_class · 策略号 8 · 中山大学 · 从容应队</p>
+    <h1>把缓存亲和性<br>放进调度决策</h1>
+    <p class="lede">
+      一个只做微创新的内核调度类：不替换 CFS，不修改实时调度类，
+      只在内核里回答一个问题——任务该不该被搬走。
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="num">16.0 <span class="arrow">→</span> 2.2</span>
+        <span class="label">同负载 CPU 切换次数</span>
+      </div>
+      <div class="stat">
+        <span class="num">87.3% <span class="arrow">→</span> 91.7%</span>
+        <span class="label">L1 缓存命中率</span>
+      </div>
+      <div class="stat">
+        <span class="num">+42.4%</span>
+        <span class="label">CPU 亲和性分数 0.522 → 0.744</span>
+      </div>
+      <div class="stat">
+        <span class="num">−9.77%</span>
+        <span class="label">TacleBench 平均轮次用时（树莓派 5）</span>
+      </div>
+      <div class="stat">
+        <span class="num">−14.9%</span>
+        <span class="label">调度函数总耗时（perf 汇总结论）</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="assets/design-doc.pdf">下载设计开发文档</a>
+      <a class="btn ghost" href="https://github.com/mafuquan430/Yat-CAshed">查看源码</a>
+    </div>
+    <p class="footnote">平均执行时间 1.161 → 1.151 s（−0.9%），统计上不显著，本项目不将其作为加速结论。</p>
+  </div>
+</header>
+
+<main>
+
+<section id="problem" class="section">
+  <div class="wrap">
+    <h2>问题：调度器看不见缓存</h2>
+    <p class="section-lede">
+      多核处理器的 L1 由每个核心独享。任务一旦被搬到另一个核心，工作集就要重新从 L2/L3 取回，
+      这段时间表现为执行延迟与抖动。通用调度器以公平与均衡为目标，选核时并不考虑“数据现在在哪个核心上”。
+    </p>
+    <div class="cards three">
+      <article class="card">
+        <h3>迁移是隐性成本</h3>
+        <p>每次跨核迁移都让私有缓存失效，代价不进入调度器的账本，却出现在任务的完成时间里。</p>
+      </article>
+      <article class="card">
+        <h3>抖动比均值更致命</h3>
+        <p>实时任务只要偶发一次超出 WCET 预算就可能错过截止时间，平均值好看并不解决问题。</p>
+      </article>
+      <article class="card">
+        <h3>重构代价过高</h3>
+        <p>替换通用调度器风险大、回归面广，工程上更可行的做法是在框架内加一个调度类。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="theory" class="section alt">
+  <div class="wrap">
+    <h2>原理：用时间近似重用距离</h2>
+    <p class="section-lede">
+      精确的重用距离需要跟踪每一次访存。内核里做不到，也不该做。
+      Yat-CASched 用“任务两次在同一核心上运行的时间间隔”作为代理：间隔越短，工作集越可能还在缓存里。
+    </p>
+
+    <div class="figure-grid">
+      <figure class="figure">
+        <img src="assets/cache-hierarchy.png" alt="多核缓存层次结构" loading="lazy">
+        <figcaption>多级缓存层次：L1 私有、L2 簇内共享、L3 全局共享</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="assets/crp-curve.png" alt="CRP 模型加速比曲线" loading="lazy">
+        <figcaption>CRP 模型：加速比随归一化重用距离呈分段线性下降</figcaption>
+      </figure>
+    </div>
+
+    <div class="cards three">
+      <article class="card">
+        <h3>短距离段</h3>
+        <p>工作集仍在缓存，加速比接近上限，随距离增加下降缓慢。</p>
+      </article>
+      <article class="card">
+        <h3>过渡段</h3>
+        <p>工作集开始被挤出，加速比快速下降——收益最集中的区间。</p>
+      </article>
+      <article class="card">
+        <h3>长距离段</h3>
+        <p>等价于冷启动，加速比收敛到 1；此时再迁移一次的边际损失很小。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="design" class="section">
+  <div class="wrap">
+    <h2>设计：三层决策，常数时间</h2>
+    <p class="section-lede">
+      把多变量优化化简成确定性的分层判断。绝大多数决策在前两层就闭合，只有少数情况才走到全局搜索。
+    </p>
+
+    <figure class="figure wide">
+      <img src="assets/arch.png" alt="Yat-CASched 项目分层架构" loading="lazy">
+      <figcaption>内核侧（数据结构 · 调度算法 · 框架集成 · 跟踪调试）与用户侧（仿真 · 测试 · 可视化）</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li>
+        <span class="step-no">01</span>
+        <h3>可用性与亲和性</h3>
+        <p>先检查历史 CPU 是否在线、是否被亲和性掩码排除；不可用才回退，保证健壮性。</p>
+      </li>
+      <li>
+        <span class="step-no">02</span>
+        <h3>缓存热度驱动</h3>
+        <p>以 10 ms 窗口把热度分为热 / 温 / 冷：热则强制亲和，温则权衡负载，冷则准备迁移。</p>
+      </li>
+      <li>
+        <span class="step-no">03</span>
+        <h3>全局负载均衡</h3>
+        <p>前两层未命中时按标准负载均衡选核，避免极端情况下把负载压到单个核心。</p>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <strong>只做微创新。</strong>
+      调度类以 <code>sched_class</code> 形式内建编入内核（策略号 8），用户态用
+      <code>sched_setscheduler()</code> 指定即生效；未指定的任务完全走原有路径，CFS 行为不变。
+    </div>
+  </div>
+</section>
+
+<section id="results" class="section alt">
+  <div class="wrap">
+    <h2>结果：真机上的四条硬指标</h2>
+    <p class="section-lede">
+      x86 真机，同一负载、同一时段配对测量（先 CFS 后 Yat-CASched），各 10 次取均值。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指标</th><th>Linux CFS</th><th>Yat-CASched</th><th>变化</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CPU 切换次数</td><td>16.0</td><td><strong>2.2</strong></td><td class="good">约 −86%</td></tr>
+          <tr><td>L1 缓存命中率</td><td>87.3%</td><td><strong>91.7%</strong></td><td class="good">+4.4 pp</td></tr>
+          <tr><td>CPU 亲和性分数</td><td>0.522</td><td><strong>0.744</strong></td><td class="good">+42.4%</td></tr>
+          <tr class="muted-row"><td>平均执行时间</td><td>1.161 s</td><td>1.151 s</td><td>−0.9%（不显著）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards two">
+      <article class="card">
+        <h3>迁移分布也收窄了</h3>
+        <p>CFS 下 8 个线程各自的迁移次数落在 5–27 次；Yat-CASched 下全部落在 0–5 次。均值下降说明整体改善，分布收窄说明抖动改善。</p>
+      </article>
+      <article class="card">
+        <h3>端到端收益在树莓派 5</h3>
+        <p>TacleBench 平均轮次用时 1550.8 ms → 1413.1 ms（−9.77%，1.108×）。这是唯一一条从机制走到完成时间的证据。</p>
+      </article>
+    </div>
+
+    <p class="note">
+      测量口径：x86 真机 8 线程同步负载；树莓派 5 / ARM64 / 4 核 / <code>6.8.0-1031-raspi</code>。
+      原始数据与复算脚本随仓库归档，<code>make numbers-check</code> 会从 CSV 重新算一遍再与文档比对。
+    </p>
+  </div>
+</section>
+
+<section id="review" class="section">
+  <div class="wrap">
+    <h2>复盘：后来做的尝试，为什么没有更好</h2>
+    <p class="section-lede">
+      结题阶段我们尝试进一步优化，结果没有超过比赛期。原因写在下面，数据和结论一致。
+    </p>
+
+    <ul class="timeline">
+      <li>
+        <h3>CRP 到底有没有被算</h3>
+        <p>加计数器后发现链路是通的，但两轮里饱和率 96.6% / 97.4% —— 所有候选核同分，排序退化成纯 WCET。</p>
+      </li>
+      <li>
+        <h3>L2 干扰按在线核数归一</h3>
+        <p>饱和率中位数 96.6% → 0%，但五轮里仍有两轮超过 80%，代价比值 ρ 1.81 → 1.79（噪声内）。</p>
+      </li>
+      <li>
+        <h3>把 CRP 对回原理文档</h3>
+        <p>分段线性剖面 + 无历史哨兵，区分度从恒为 0 变成 11–57%，ρ 仍停在 1.78–1.91。</p>
+      </li>
+      <li>
+        <h3>窗口标定扫描</h3>
+        <p>主口径下九成样本落在 1 µs 以内 —— 窗口不是瓶颈，分布本身没有可分辨的层次。</p>
+      </li>
+      <li>
+        <h3>空类标定</h3>
+        <p>把记账全部摘掉，ρ 反而从 1.812 升到 1.916：代价大头在“经过这个调度类”本身，不在算法。</p>
+      </li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>结论：</strong>
+      QEMU 的 TCG 没有真实缓存，缓存感知能省的延迟在物理上不存在，仿真环境只能测代价、不能测收益。
+      项目的最终性能结论以比赛期真机数据为准；后续尝试的价值在于把 CRP 实现对齐了原理文档，并明确了框架开销这道天花板。
+    </div>
+  </div>
+</section>
+
+<section id="deliverables" class="section alt">
+  <div class="wrap">
+    <h2>交付物</h2>
+    <div class="cards three">
+      <article class="card link-card">
+        <h3>源码与补丁</h3>
+        <p>调度类实现、补丁链、测试脚本与全部实验数据。</p>
+        <a href="https://github.com/mafuquan430/Yat-CAshed">github.com/mafuquan430/Yat-CAshed →</a>
+      </article>
+      <article class="card link-card">
+        <h3>设计开发文档</h3>
+        <p>24 页，7 章：原理、设计、内核实现、实测结果、后期复盘。</p>
+        <a href="assets/design-doc.pdf">下载 PDF →</a>
+      </article>
+      <article class="card link-card">
+        <h3>比赛版原件</h3>
+        <p>2025 年 6 月提交的设计开发文档原件（66 页），一字未改。</p>
+        <a href="https://github.com/mafuquan430/Yat-CAshed/blob/main/report/paper/比赛版/比赛-原件-66页.pdf">查看原件 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>Yat-CASched</strong>
+      <p>中山大学 · 从容应队 · Proj59 · 2025 华为软件精英挑战赛</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/mafuquan430/Yat-CAshed">GitHub</a>
+      <a href="assets/design-doc.pdf">设计开发文档</a>
+      <a href="#top">回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

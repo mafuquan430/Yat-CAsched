@@ -55,6 +55,7 @@ Yat-CAShed 基于 AJLR（Allocation of parallel Jobs based on Learned cache Rece
 | [`report/submission/`](report/submission) | 大创结题填报材料（项目执行情况 + 研究总结报告） |
 | [`report/slides/`](report/slides) | 结题答辩 PPT 与讲稿（含 10 个可能追问及答法） |
 | [`docs/结题材料清单.md`](docs/结题材料清单.md) | 结题材料逐项核对表（交什么 / 在哪 / 什么状态） |
+| [`site/`](site/) | 项目主页（静态站，GitHub Pages 发布）：原理图、真机结果、复盘与交付物下载 |
 
 > ✅ **状态**：`kernel/sched/yat_casched.c` 的 **10 处 Git 合并冲突已按「路线 A（决赛 AJLR 版）」全部解决**，
 > 当前文件无冲突标记、符号一致性检查通过。决策依据与执行明细见 [`docs/CONFLICT_ANALYSIS.md`](docs/CONFLICT_ANALYSIS.md) §7–§8。
@@ -71,6 +72,7 @@ Yat-CAShed/
 ├── docs/                        # 工程化文档体系（入口见 docs/README.md）
 ├── patches/                     # 6 个可独立应用的内核补丁（替代内核整树入库）
 ├── soft-copyright/              # 软著登记材料包（申请表稿 / 60 页源码 / 21 页说明书）
+├── site/                        # 项目主页（GitHub Pages 静态站，发布到 *.github.io）
 ├── scripts/                     # 仓库运维脚本
 │   ├── check_repo.sh / check_symbols.sh / check_docs.py / check_names.py   # 门禁
 │   ├── kernel-patch.sh / gen_kernel_patches.sh                            # 补丁应用/生成
