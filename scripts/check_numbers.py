@@ -8,7 +8,7 @@
 四组被校验的数：
   1) 比赛期 x86 真机：linux-6.8-main/test_visualization/performance_results.csv
      → report/paper/chapters/ch5-results.tex（16.0/2.2、1.161/1.151、0.522/0.744）
-  2) 树莓派 5：docs/validation/pi-2025-07-30（CFS 侧原始日志，Yat 侧仅汇总结论）
+  2) 树莓派 5：docs/validation/pi-baseline（CFS 侧原始日志，Yat 侧仅汇总结论）
      → ch5-results.tex（1550.8/1413.1、-9.77%、1.108）
   3) 后期尝试：docs/validation/2026-11-13/kernel/*/SUMMARY.txt 与 2026-11-21-null/run-*.csv
      → ch6-later.tex（1.81×、1.79×、1.916 等）

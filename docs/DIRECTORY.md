@@ -4,18 +4,18 @@
 Yat-CAShed/
 ├── README.md                    # 顶层项目说明与快速开始
 ├── Makefile                     # 顶层编排入口（check/docs-check/simulator/report/...）
-├── CONTRIBUTING.md              # 贡献指南
-├── CHANGELOG.md                 # 变更日志（Keep a Changelog 风格）
 ├── LICENSE                      # 分模块许可说明
 ├── .editorconfig                # 统一编辑器/代码风格
 ├── .gitattributes               # 行尾归一化（* text=auto eol=lf）
 ├── .gitignore                   # 忽略规则（含内核产物、模拟器 classes/result）
 ├── .github/workflows/ci.yml     # CI：仓库检查 + 文档链接 + 符号一致性 + 模拟器回放
 │
+├── site/                        # 项目主页（GitHub Pages 静态站：index.html + styles.css + assets/）
+│
 ├── docs/                        # 统一文档中心
-│   ├── index.html               #   项目主页（GitHub Pages 入口，单文件无外部依赖）
-│   ├── .nojekyll                #   关闭 Jekyll，保证 index.html 按静态页发布
 │   ├── README.md                #   文档索引
+│   ├── CHANGELOG.md             #   变更日志（Keep a Changelog 风格）
+│   ├── CONTRIBUTING.md          #   贡献指南
 │   ├── ARCHITECTURE.md          #   项目架构与模块组成
 │   ├── CONFLICT_ANALYSIS.md     #   yat_casched.c 冲突分析与解决记录（已解决：路线 A）
 │   ├── ROADMAP.md               #   改进与开发方向（优先级 + 执行顺序）

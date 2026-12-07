@@ -296,4 +296,4 @@ Route A 的验收量是计数器而不是墙钟：`balance_runs` 757 → 9、`ba
 - 项目名统一为 **Yat-CAShed**（文档标题中可用 `Yat-CAShed`，但代码标识符统一 `yat_casched`）。
 - 提交信息采用约定式前缀（沿用现有风格）：
   `feat:` / `fix:` / `docs:` / `chore:` / `refactor:` / `test:`。
-- 详细贡献流程见 [`CONTRIBUTING.md`](../CONTRIBUTING.md)。
+- 详细贡献流程见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。

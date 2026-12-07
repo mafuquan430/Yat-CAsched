@@ -6,7 +6,7 @@
 
 | 文档 | 说明 |
 |------|------|
-| [index.html](index.html) | **项目主页**（GitHub Pages 入口）：定位、决策链路、实测结果、快速开始 |
+| [`../site/`](../site/index.html) | **项目主页**（GitHub Pages）：定位、原理、设计、实测结果、复盘与交付物 |
 | [PROJECT_AUDIT.md](PROJECT_AUDIT.md) | **工程化审计快照**：现状评估、问题清单、处理状态（建议先读） |
 | [DIRECTIONS.md](DIRECTIONS.md) | **改进与开发方向建议**：候选方向、收益/成本、推荐路线 |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 项目总体架构、模块组成与数据流 |
@@ -28,8 +28,8 @@
 | 文件 | 说明 |
 |------|------|
 | [../README.md](../README.md) | 项目总览与快速开始 |
-| [../CHANGELOG.md](../CHANGELOG.md) | 版本与变更记录 |
-| [../CONTRIBUTING.md](../CONTRIBUTING.md) | 贡献规范（分支 / 提交 / 风格） |
+| [CHANGELOG.md](CHANGELOG.md) | 版本与变更记录 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献规范（分支 / 提交 / 风格） |
 | [../LICENSE](../LICENSE) | 分模块许可证说明 |
 | [../soft-copyright/README.md](../soft-copyright/README.md) | 软著登记材料包总览（交付件清单与复现命令） |
 | [../soft-copyright/TODO.md](../soft-copyright/TODO.md) | 软著提交待办（按天排好的时间线与人工步骤） |
@@ -61,10 +61,10 @@
 
 1. **事实来源唯一**：调度类的**实际行为**以 `linux-6.8-main/kernel/sched/yat_casched.c`
    与 `include/linux/sched/yat_casched.h` 为准；架构层面见 [`ARCHITECTURE.md`](ARCHITECTURE.md)；
-   变更历史见 [`../CHANGELOG.md`](../CHANGELOG.md)。两份「完整实现文档」是**历史快照**，
+   变更历史见 [`CHANGELOG.md`](CHANGELOG.md)。两份「完整实现文档」是**历史快照**，
    已归档到 [`archive/`](archive/README.md)，不再作为事实来源（对应
    [CONFLICT_ANALYSIS.md](CONFLICT_ANALYSIS.md) §7 的版本关系结论）。
-2. **命名**（机械可判定，见 [`../CONTRIBUTING.md`](../CONTRIBUTING.md) §6）：
+2. **命名**（机械可判定，见 [`CONTRIBUTING.md`](CONTRIBUTING.md) §6）：
    - **项目名**：统一 `Yat-CAShed`。唯一例外是与外部实体绑定的不可变标识——
      GitHub 仓库路径（现 `github.com/mafuquan430/Yat-CAshed`，旧地址 `donotcryok/Yat-CAShed` 由 GitHub 重定向）、论文标题、`report/paper/Yat-CAShed.tex`
      等既有文件名，这些改动会破坏外部链接或构建，故保持原样。

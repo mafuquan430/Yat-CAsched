@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 TOP_DIRS = ["docs", "linux-6.8-main", "patches", "report", "scripts", "simulator", "site", "soft-copyright"]
-TOP_FILES = ["README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "Makefile",
+TOP_FILES = ["README.md", "LICENSE", "Makefile",
              ".gitignore", ".gitattributes", ".editorconfig"]
 # 本地编辑器目录不入库，也不参与顶层布局判定
 IGNORE_TOP = {".vscode", ".idea", ".venv", "__pycache__"}
@@ -36,6 +36,8 @@ REQUIRED = TOP_FILES + [
     "scripts/check_structure.py",
     "soft-copyright/TODO.md",
     "site/index.html",
+    "docs/CHANGELOG.md",
+    "docs/CONTRIBUTING.md",
 ]
 SOFTCOPY_FILES = [
     "soft-copyright/README.md",

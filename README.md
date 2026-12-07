@@ -28,11 +28,11 @@ Yat-CAShed 基于 AJLR（Allocation of parallel Jobs based on Learned cache Rece
 
 ## 项目主页
 
-- 🌐 **在线主页**：<https://donotcryok.github.io/Yat-CAShed/>（源码见 [`docs/index.html`](docs/index.html)）
+- 🌐 **在线主页**：<https://mafuquan430.github.io/Yat-CAshed/>（源码见 [`site/`](site/)）
   内容：项目定位、决策链路、实测结果、快速开始与文档导航。
   **首次使用需在仓库 Settings → Pages 把 Source 设为 `main` 分支的 `/docs` 目录**
   （仓库内已放好 `docs/.nojekyll`，不启用 Jekyll；页面是纯静态单文件、无外部字体/CDN，
-  也可直接下载后用浏览器打开 `docs/index.html` 预览）。
+  也可直接用浏览器打开 `site/index.html` 预览）。
 
 ## 文档导航
 
@@ -50,10 +50,10 @@ Yat-CAShed 基于 AJLR（Allocation of parallel Jobs based on Learned cache Rece
 | [`docs/CONFLICT_ANALYSIS.md`](docs/CONFLICT_ANALYSIS.md) | 合并冲突分析与解决记录（已按路线 A 解决） |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | 任务化改进清单（P0–P3） |
 | [`docs/EXPERIMENT_REPORT.md`](docs/EXPERIMENT_REPORT.md) | 模拟器实验报告（指标 / 统计 / 复现） |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 贡献规范（分支 / 提交 / 代码风格） |
+| [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | 贡献规范（分支 / 提交 / 代码风格） |
 | [`soft-copyright/README.md`](soft-copyright/README.md) | 软件著作权登记材料包（申请表稿 / 60 页源程序 / 21 页说明书 / 填报指引） |
 | [`report/submission/`](report/submission) | 大创结题填报材料（项目执行情况 + 研究总结报告） |
-| [`report/slides/`](report/slides) | 结题答辩 PPT 与讲稿（含 10 个可能追问及答法） |
+| [`report/submission/`](report/submission) | 结题答辩 PPT 与讲稿（含 10 个可能追问及答法） |
 | [`docs/结题材料清单.md`](docs/结题材料清单.md) | 结题材料逐项核对表（交什么 / 在哪 / 什么状态） |
 | [`site/`](site/) | 项目主页（静态站，GitHub Pages 发布）：原理图、真机结果、复盘与交付物下载 |
 
@@ -65,11 +65,10 @@ Yat-CAShed 基于 AJLR（Allocation of parallel Jobs based on Learned cache Rece
 ```
 Yat-CAShed/
 ├── README.md                    # 本文件
-├── LICENSE / CONTRIBUTING.md    # 许可证说明 / 贡献规范
-├── CHANGELOG.md                 # 变更日志
+├── LICENSE                      # 许可证说明
 ├── Makefile                     # 顶层编排（check / docs-check / simulator / report）
 ├── .editorconfig / .gitattributes / .gitignore
-├── docs/                        # 工程化文档体系（入口见 docs/README.md）
+├── docs/                        # 工程化文档体系（入口见 docs/README.md；CHANGELOG / CONTRIBUTING 亦在此）
 ├── patches/                     # 6 个可独立应用的内核补丁（替代内核整树入库）
 ├── soft-copyright/              # 软著登记材料包（申请表稿 / 60 页源码 / 21 页说明书）
 ├── site/                        # 项目主页（GitHub Pages 静态站，发布到 *.github.io）
@@ -92,12 +91,11 @@ Yat-CAShed/
 │   ├── allocation/                           # WFD / CacheAware 算法实现
 │   ├── tests/                                # 单元测试（116 断言）
 │   └── lib/                                  # commons-math3（唯一运行时依赖）
-└── report/                      # 论文、报告与参考资料
-    ├── paper/                    # 毕业论文 LaTeX 源码（章节文件平铺）
-    ├── submission/               # 大创结题填报稿（执行情况 + 研究总结，md + docx）
-    ├── slides/                   # 结题答辩 PPT 与讲稿
-    ├── prompt_md/                # 分析笔记与计划
-    └── *.pdf / *.pptx            # 参考论文与早期材料
+└── report/                      # 文档与材料
+    ├── paper/                    # 设计开发文档 LaTeX 源码（七章，编译出 24 页 PDF）
+    ├── submission/               # 大创结题提交：执行情况 + 研究总结、答辩 PPT 与讲稿
+    ├── competition/              # 旧比赛提交：66 页原件、答疑 PPT、上游源码副本
+    └── notes/                    # 参考文献、原理推导与核心论文笔记
 ```
 
 ## 核心组件
@@ -157,7 +155,7 @@ bash scripts/run_kernel_repeats.sh --repeats 5
 
 > ⚠️ 本轮的实测都在 QEMU/TCG 上，墙钟与真实机器不可比，同配置三次可差 28%。
 > 真机证据来自竞赛阶段，两组：① x86 真机 8 线程 10 轮，CPU 切换 16.0 → 2.2（−85.9%）、亲和性 0.522 → 0.744（+42.4%），这是「少搬」的机制证据；② 树莓派 5 上 TacleBench 12 类任务并发、10 轮平均，轮次用时 1550.8 → 1413.1 ms（−9.77%），
-> 原始 CFS 基准日志与脚本归档在 [`docs/validation/pi-2025-07-30/`](docs/validation/pi-2025-07-30/README.md)，Yat 侧逐轮日志未留存。
+> 原始 CFS 基准日志与脚本归档在 [`docs/validation/pi-baseline/`](docs/validation/pi-baseline/README.md)，Yat 侧逐轮日志未留存。
 > 因此只报中位数与全距、不报 p 值，也不把 5% 量级的差异当结论。
 
 ### 3. 前期工作：调度模拟器（[`simulator/`](simulator)）

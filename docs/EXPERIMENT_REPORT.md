@@ -164,7 +164,7 @@ ratio = hits / (w1+w2+w3+w4)
 
 > **临界值必须用 t 分布而非 1.96**：n=5 时 `t(0.975,4)=2.776`，是 1.96 的 1.42 倍。
 > 早期版本用正态近似，把区间低估约 29%，会把「不显著」误报成「显著」。
-> 已更正（见 [`CHANGELOG.md`](../CHANGELOG.md)），代码实现为
+> 已更正（见 [`CHANGELOG.md`](CHANGELOG.md)），代码实现为
 > [`AlgorithmComparisonExperiment.tCritical95()`](../simulator/AlgorithmComparisonExperiment.java#L253)。
 
 ### 3.6 公平基线改造（C1）——改造了什么、为什么

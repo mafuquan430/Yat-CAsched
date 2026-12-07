@@ -14,7 +14,7 @@
 
 > ✅ `main` 上的 `kernel/sched/yat_casched.c` 曾残留 `main` 与 `yat/yat_casched-dev` 的合并冲突，
 > **已按「路线 A（决赛 AJLR 版）」解决**，仓库健康检查与 CI 现对任何冲突标记一律阻断。
-> 决策依据与执行明细见 [`docs/CONFLICT_ANALYSIS.md`](docs/CONFLICT_ANALYSIS.md)。
+> 决策依据与执行明细见 [`docs/CONFLICT_ANALYSIS.md`](../docs/CONFLICT_ANALYSIS.md)。
 
 ## 2. 提交信息规范
 
@@ -92,7 +92,7 @@ linux-6.8-main/yat_test_scripts/compare_cfs_vs_yat.sh \
 - **Java**：4 空格缩进，类名 `PascalCase`，方法/变量 `camelCase`，包名保持现有小写目录风格。
 - **Python**：PEP 8，4 空格缩进。
 - **Markdown**：标题层级连续，表格对齐；文档统一放 `docs/`，模块内文档沿用各模块目录。
-- 通用格式约定见 [`.editorconfig`](.editorconfig)。
+- 通用格式约定见 [`.editorconfig`](../.editorconfig)。
 
 ## 5. 文档同步要求
 
@@ -124,7 +124,7 @@ git remote（`github.com/donotcryok/Yat-CAShed`）、CI badge、论文标题、
 3. **不可变外部标识** → 保持原样
    - GitHub 仓库路径、CI badge URL、论文标题、既有文件名（`report/paper/Yat-CAShed.tex` 等）。
 
-机械检查：`make name-check`（[`scripts/check_names.py`](scripts/check_names.py)）。
+机械检查：`make name-check`（[`scripts/check_names.py`](../scripts/check_names.py)）。
 它扫描全部 `git ls-files` 文本文件，对散文层残留输出 `文件:行: 违规写法 -> 上下文`，
 并豁免 `docs/archive/`（历史快照）、`report/`（论文交付物）、`patches/`（生成物）与二进制。
 

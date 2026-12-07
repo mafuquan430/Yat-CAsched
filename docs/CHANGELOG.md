@@ -208,11 +208,11 @@ symbol-check / patch-check / simulator-verify —— 全绿。
 
 ### 新增（Added）
 
-- **项目主页** [`docs/index.html`](docs/index.html)：单文件静态页（无外部字体/CDN），
+- **项目主页** `docs/index.html`（后由 `site/` 取代）：单文件静态页（无外部字体/CDN），
   含项目定位、四个要解决的问题、实测结果、决策链路图、快速开始与文档导航；
-  配套 [`docs/.nojekyll`](docs/.nojekyll)，GitHub Pages 的 Source 设为 `main` + `/docs` 即可发布。
+  配套 `docs/.nojekyll`，GitHub Pages 的 Source 设为 `main` + `/docs` 即可发布（该页与 .nojekyll 已于站点迁到 `site/` 时移除）。
   主页明确标注「AJLR 已接管选核（98%），但墙钟仍慢约 2 倍」，不美化结论。
-- **操作手册** [`docs/OPERATIONS.md`](docs/OPERATIONS.md)：三分钟自检 → 编译 → 验证 A8
+- **操作手册** [`docs/OPERATIONS.md`](../docs/OPERATIONS.md)：三分钟自检 → 编译 → 验证 A8
   → 计数器读法（附实测基线）→ 故障速查 → 补丁工作流 → 提交前清单。
 
 ### 修复（Fixed）
@@ -345,7 +345,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 
 ## [Unreleased] — 内核：AJLR 决策真正落地（select_task_rq）
 
-本轮修掉的是 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §5.1 里长期登记的
+本轮修掉的是 [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) §5.1 里长期登记的
 「**AJLR 就绪池未接入主调度路径**」——即 `jobs_placed` / `history_records` /
 `accel_inserts` 恒为 0、AJLR 决策只落在 debugfs 数字上而从不出现在真实调度结果里。
 **这不是补功能，是接线**：算法本身（CRP 收益、加速表、就绪池）一行未改，
@@ -446,25 +446,25 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 
 - **参数外置（B3 前半）**：模拟器的实验参数不再硬编码在 Java 里，改为
   `内置默认 < config/*.yaml < 命令行` 三级优先级。
-  - [`simulator/parameters/YamlSubset.java`](simulator/parameters/YamlSubset.java)
+  - [`simulator/parameters/YamlSubset.java`](../simulator/parameters/YamlSubset.java)
     —— **零依赖** YAML 子集解析器（约 430 行）。B2 的依赖治理把 `simulator/lib/`
     收敛到单个 JAR，因此不引入 SnakeYAML；改为实现一个**刻意收窄**的子集，
     遇到子集之外的语法（Tab 缩进、行内映射 `{}`、多行标量、锚点/别名、tag）
     一律**报错而不是猜**。所有错误带 `文件:行号`。
-  - [`simulator/parameters/ExperimentConfig.java`](simulator/parameters/ExperimentConfig.java)
+  - [`simulator/parameters/ExperimentConfig.java`](../simulator/parameters/ExperimentConfig.java)
     —— schema v1（`experiment:` / `system:` 两段，**两段均可选**，段内键严格）。
     刻意拒绝未知键（拼错 `utilisation_levels` 会让实验以旧参数跑完并产出
     一份「看起来正常但标注错误」的 CSV，比直接崩溃危险得多），
     也刻意**不做越界值自动截断**（`high_cache_sensitivity_ratio: 1.5` 直接报错）。
-  - [`simulator/config/default.yaml`](simulator/config/default.yaml)
+  - [`simulator/config/default.yaml`](../simulator/config/default.yaml)
     —— 数值与 B3 之前的硬编码**逐字节相等**，保证无配置文件时行为完全不变。
-  - [`simulator/config/README.md`](simulator/config/README.md)
+  - [`simulator/config/README.md`](../simulator/config/README.md)
     —— 加载顺序、字段约束表、「不要就地改 default.yaml，要建 profile」政策。
   - `AlgorithmComparisonExperiment` 新增 `--config=<path>` / `--print-config`；
     `parseArgs` 改为**两趟扫描**，使 `--cores=4 --config=a.yaml` 与
     `--config=a.yaml --cores=4` 行为一致（隐性的 flag 顺序依赖是极难排查的 bug 类）。
 - **CSV schema 与图表命名（B3 后半）**：
-  - [`docs/SCHEMA.md`](docs/SCHEMA.md) —— 模拟器 9 列 CSV 与内核 5 列 CSV 的
+  - [`docs/SCHEMA.md`](../docs/SCHEMA.md) —— 模拟器 9 列 CSV 与内核 5 列 CSV 的
     列定义/精度/语义、两侧图表文件命名、变更规则（何时 bump schema 版本）。
   - `ResultVisualizer` 把 CSV 表头提为 `CSV_COLUMNS` 契约常量，
     并新增**类加载期自检**：列数与 `CSV_FORMAT` 占位符数不一致即
@@ -482,10 +482,10 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 
 - **项目名统一（P1）**：散文层统一为 `Yat-CAShed`；代码标识符保持
   `yat_casched` / `YAT_CASCHED`（内核命名习惯），注册名 `SCHED_YAT_CASCHED` 不变。
-  新增 [`scripts/check_names.py`](scripts/check_names.py) 与 `make name-check`，
+  新增 [`scripts/check_names.py`](../scripts/check_names.py) 与 `make name-check`，
   机械回归散文层残留（白名单之外出现变体写法即失败）。
 - **实现文档归档（P1）**：两份「完整实现文档」用 `git mv` 收敛到
-  [`docs/archive/`](docs/archive/README.md)，正文加历史快照 banner、
+  [`docs/archive/`](../docs/archive/README.md)，正文加历史快照 banner、
   不再作为事实来源；全仓相对链接同步修正。
 - **LICENSE 授权澄清（P1）**：改为三段式 —— 内核部分 GPL-2.0（与上游一致，
   调度类文件带 SPDX 标识）、模拟器与文档明确「保留所有权利 + 有限学术许可」，
@@ -520,7 +520,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 ### 新增（Added）
 
 - **A6 可观测性**：
-  - [`include/trace/events/yat_casched.h`](linux-6.8-main/include/trace/events/yat_casched.h)
+  - [`include/trace/events/yat_casched.h`](../linux-6.8-main/include/trace/events/yat_casched.h)
     —— 5 个 tracepoint：`yat_casched_enqueue` / `_dequeue` / `_pick` / `_place` / `_account`。
     用 tracepoint 而非 `printk`：未启用时是静态分支，零运行时开销，不会扰动调度时序。
   - `debugfs` 三个节点（`/sys/kernel/debug/yat_casched/`）：
@@ -531,11 +531,11 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
     `jobs_nocore` / `history_records` / `accel_inserts` / `accel_dup`，
     用 `this_cpu_inc()` 写入、`per_cpu_ptr()` + `offsetof()` 求和读取。
 - **A7 测试体系**：
-  - [`boot_test_scripts/yat_bench.c`](linux-6.8-main/boot_test_scripts/yat_bench.c)
+  - [`boot_test_scripts/yat_bench.c`](../linux-6.8-main/boot_test_scripts/yat_bench.c)
     —— 固定工作量基准（N 进程 × M 迭代），输出单行机器可解析的
     `YATCSV,policy,tasks,iters,cpu,sum_wall_ns,min_wall_ns,max_wall_ns,sum_work_units,vol_ctx,invol_ctx,cpus_online`。
     退出码 `0` 成功 / `2` 调用失败 / `3` 内核无该调度类。
-  - [`yat_test_scripts/compare_cfs_vs_yat.sh`](linux-6.8-main/yat_test_scripts/compare_cfs_vs_yat.sh)
+  - [`yat_test_scripts/compare_cfs_vs_yat.sh`](../linux-6.8-main/yat_test_scripts/compare_cfs_vs_yat.sh)
     —— 同一内核、同一 initramfs、同一份基准二进制，通过内核命令行
     `yatbench=cfs|yat` 切换策略；两轮是**两个独立 QEMU 进程**，避免热状态污染。
     自动预检、自动扫描内核日志异常、自动 dump A6 节点、产出
@@ -621,7 +621,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 
 ### 新增（Added）
 
-- **内核补丁包（A1）**：[`patches/`](patches) 目录，把 Yat 对上游 Linux 6.8 的全部改动
+- **内核补丁包（A1）**：[`patches/`](../patches) 目录，把 Yat 对上游 Linux 6.8 的全部改动
   抽成 **6 个可独立应用的补丁**（合计 188 KB），使仓库不再需要携带 1.6 GB /
   ~83k 文件的 `linux-6.8-main/`。内容：
   - `0001-sched-yat-casched-core.patch` — 调度类主体
@@ -630,17 +630,17 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
     （`core.c` / `sched.h` / `init_task.c` / `uapi/sched.h` / `init/Kconfig` / `sched/Makefile`）
   - `0003-x86-realmode-tolerate-missing-trampoline.patch` — 编译兼容修复
   - `0004-kernel-gitignore.patch` / `0005-test-env.patch` / `0006-docs.patch` — 测试环境与文档
-  - [`patches/series`](patches/series)（`git quiltimport` 可直接消费）
-  - [`patches/MANIFEST.sha256`](patches/MANIFEST.sha256)（逐补丁校验和）
-  - [`patches/README.md`](patches/README.md)（应用/反解/校验说明）
+  - [`patches/series`](../patches/series)（`git quiltimport` 可直接消费）
+  - [`patches/MANIFEST.sha256`](../patches/MANIFEST.sha256)（逐补丁校验和）
+  - [`patches/README.md`](../patches/README.md)（应用/反解/校验说明）
 - **补丁生成与自检工具**：
-  - [`scripts/gen_kernel_patches.sh`](scripts/gen_kernel_patches.sh) — 从工作区与上游
+  - [`scripts/gen_kernel_patches.sh`](../scripts/gen_kernel_patches.sh) — 从工作区与上游
     逐文件 diff 生成补丁，并**断言往返一致**（apply → 与仓库逐字节相同；
     reverse → 与上游逐字节相同）。
-  - [`scripts/kernel-patch.sh`](scripts/kernel-patch.sh) — `apply` / `reverse` / `check` /
+  - [`scripts/kernel-patch.sh`](../scripts/kernel-patch.sh) — `apply` / `reverse` / `check` /
     `--selftest`；`--selftest` 在临时上游树上完整跑一遍正反两个方向。
   - `make patch-check` 接入门禁。
-- **公平缓存执行模型（C1）**：[`simulator/entity/SharedCacheModel.java`](simulator/entity/SharedCacheModel.java)
+- **公平缓存执行模型（C1）**：[`simulator/entity/SharedCacheModel.java`](../simulator/entity/SharedCacheModel.java)
   （270 行）—— **WFD 与 CacheAware_v2 共用同一个**「缓存层级 + 有效执行时间」决策器：
   - `resolveCacheLevel(task, processor)`：命中 L1（独占核 + 窗口内同 DAG）→ ×0.8；
     L2（同 L2 组，`Level2CoreNum=2`）→ ×0.9；L3（全芯片）→ ×0.95；内存 → ×1.2；
@@ -648,13 +648,13 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
   - `execute()` **不改写 `expectedET`**，从结构上保证两算法面对同一任务集。
   - `recordMeasurements()` 把实际层级与命中率写回 `Node.actualCacheHitRatio` /
     `measuredCacheLevel`，供分析器**实测**统计。
-- **实测命中率口径**：[`PerformanceAnalyzer.calculateMeasuredCacheHitRatio()`](simulator/analyzer/PerformanceAnalyzer.java#L298)
+- **实测命中率口径**：[`PerformanceAnalyzer.calculateMeasuredCacheHitRatio()`](../simulator/analyzer/PerformanceAnalyzer.java#L298)
   优先使用模型写入的实测值，**不再按算法名分派估算公式**。
 - **多种子与旧口径开关**（`AlgorithmComparisonExperiment`）：
   - `--seeds=42,43,44,45,46`（或 `--seeds=5`）—— 多种子聚合，输出均值 / 样本 SD /
     95% CI / 逐种子取值。
   - `--legacy-metrics` —— 逐位复现改造前的（不公平）结果，**仅供审计**。
-- **公平性单元测试**：[`simulator/tests/YatSimulatorTest.java`](simulator/tests/YatSimulatorTest.java)
+- **公平性单元测试**：[`simulator/tests/YatSimulatorTest.java`](../simulator/tests/YatSimulatorTest.java)
   新增 `[6] testFairBaseline()`，14 项断言，覆盖：
   1. 同一任务在两个算法路径下 `expectedET` **不被改写**；
   2. `SharedCacheModel` 对同一 `(task, processor)` 给出**确定性**层级与 ET；
@@ -662,7 +662,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
   4. `applyLevelFactor()` 的截断与下限（`base=1`、`base=0`）；
   5. 命中率只取实测值、与算法名无关。
   断言总数 **58 → 72**。
-- **公平基线报告**：[`docs/EXPERIMENT_REPORT.md`](docs/EXPERIMENT_REPORT.md) 新增/重写：
+- **公平基线报告**：[`docs/EXPERIMENT_REPORT.md`](../docs/EXPERIMENT_REPORT.md) 新增/重写：
   - §1 增加第四个问题 Q4（收益在公平模型下是否成立）；
   - §3.3 两算法共用同一 `SharedCacheModel` 的执行模型伪代码；
   - §3.4 命中率改为「算法无关」定义；
@@ -677,15 +677,15 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 
 ### 变更（Changed）
 
-- [`docs/EXPERIMENT_REPORT.md`](docs/EXPERIMENT_REPORT.md)：全文改为**公平基线口径**，
+- [`docs/EXPERIMENT_REPORT.md`](../docs/EXPERIMENT_REPORT.md)：全文改为**公平基线口径**，
   旧口径数字一律标注为「仅 `--legacy-metrics` 可复现，不可作为算法证据」。
-- [`docs/ROADMAP.md`](docs/ROADMAP.md)：D 类研究方向**按 C1 的结论重新排序**。
+- [`docs/ROADMAP.md`](../docs/ROADMAP.md)：D 类研究方向**按 C1 的结论重新排序**。
   - 原 D1–D7 是平铺列表，隐含「先调算法」的假设；C1 测得模型收益天花板仅约 5%
     （40/60 任务落 L3、系数 0.95），意味着**在度量修好前无法证伪任何参数调整**。
   - 重排为 D1'–D9'：新增 **D1' 真实硬件代价模型**、**D2' trace 驱动负载保真**、
     **D8' 仿真↔内核一致性** 三项前置工作，原 D1–D7 顺延为 D3'–D9' 并各自标注前置条件。
   - §0 优先级总览改为「状态 + 剩余工作」两列，§5 增加一张按投入排序的下一步表。
-- [`simulator/Simulator.md`](simulator/Simulator.md)：多处**订正声明/实现不一致**
+- [`simulator/Simulator.md`](../simulator/Simulator.md)：多处**订正声明/实现不一致**
   （A2 延续）：
   - 「📈 性能优化成果」整节重写。删除无来源的
     `1,245,678 ns → 987,654 ns / ↓20.7% / p<0.001`、`命中率 64.2% → 82.5%`、
@@ -695,15 +695,15 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
   - 删除**仓库中不存在的**三个"创新机制"伪代码
     （`adjustWeights()` / `predictCacheUtilization()` / `adaptiveWeightLearning()`，
     全仓 grep 0 命中），改为按真实实现
-    （[`calculateCacheAwareScore()`](simulator/allocation/CacheAware_v2.java#L104) 四项评分 +
-    [`updateProcessorState()`](simulator/allocation/CacheAware_v2.java#L247)）描述。
+    （[`calculateCacheAwareScore()`](../simulator/allocation/CacheAware_v2.java#L104) 四项评分 +
+    [`updateProcessorState()`](../simulator/allocation/CacheAware_v2.java#L247)）描述。
   - 修正实验配置常量：`TASKS_PER_CASE` 由 50 → **60**，
     利用率级别由 7 级 `{0.4…2.0}` → **5 级 `{0.6,0.8,1.0,1.2,1.5}`**，
-    与 [`AlgorithmComparisonExperiment`](simulator/AlgorithmComparisonExperiment.java#L51) 对齐。
+    与 [`AlgorithmComparisonExperiment`](../simulator/AlgorithmComparisonExperiment.java#L51) 对齐。
   - 修正「预期结果范围」：由「Makespan +15%、命中率 +20%、胜率 70%」改为
     公平口径的可验证性质（共用模型 / 不改写 ET / CI 跨 0）。
   - 「技术特色」表与「算法对比分析」表中的 `+15~25%` / `改善 30%` 一并订正。
-- [`docs/ROADMAP.md`](docs/ROADMAP.md)：A3（补丁化）标记为已完成。
+- [`docs/ROADMAP.md`](../docs/ROADMAP.md)：A3（补丁化）标记为已完成。
 
 ### 修复（Fixed）
 
@@ -788,20 +788,20 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 
 ### 新增（Added）
 
-- **文档链接门禁**：[`scripts/check_docs.py`](scripts/check_docs.py) —— 纯标准库实现的
+- **文档链接门禁**：[`scripts/check_docs.py`](../scripts/check_docs.py) —— 纯标准库实现的
   Markdown 相对链接检查器（跳过代码块/行内代码/外链/锚点/`mailto:`/`data:`，
   处理 `#anchor`、`?query`、URL 编码与 `<...>` 包裹路径）。
   已接入 `make docs-check` 与 CI，当前覆盖 **25 个 Markdown 文件 / 182 条链接 /
   0 条失效**。文档腐化从「靠人肉 review」变为「提交即拦截」。
-- **项目审计快照**：[`docs/PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md) —— 以可复现的
+- **项目审计快照**：[`docs/PROJECT_AUDIT.md`](../docs/PROJECT_AUDIT.md) —— 以可复现的
   命令与数字记录仓库现状（2.1 GB 工作区 / 529 MB `.git` / 83568 个受管文件）、
   构建链问题 `B-01..B-06`、文档一致性 `D-01..D-10`、代码与设计 `K-01..K-10`、
   模拟器方法论 `S-01..S-07`、仓库治理 `R-01..R-05`，并给出门禁通过状态与优先级。
-- **方向决策文档**：[`docs/DIRECTIONS.md`](docs/DIRECTIONS.md) —— 在 `ROADMAP.md`
+- **方向决策文档**：[`docs/DIRECTIONS.md`](../docs/DIRECTIONS.md) —— 在 `ROADMAP.md`
   的任务级拆解之上补充**方向级**判断：A 仓库瘦身（推荐补丁化）、B 内核正确性与并发、
   C 实验可信度、D 算法深化，附「不建议做的事」与 M1–M5 里程碑。
 - **内核调度器冲突解决（路线 A，决赛 AJLR 版）**：
-  [`linux-6.8-main/kernel/sched/yat_casched.c`](linux-6.8-main/kernel/sched/yat_casched.c)
+  [`linux-6.8-main/kernel/sched/yat_casched.c`](../linux-6.8-main/kernel/sched/yat_casched.c)
   由 **1791 行（含 10 处 Git 冲突标记）** 重建为 **约 1396 行、0 标记** 的单一 AJLR 实现：
   - 10 处冲突全部取 `yat/yat_casched-dev`（决赛版）侧；整段移除初赛版残留的
     `update_accelerator_table()` / `schedule_yat_casched_tasks()` / `struct accelerator_entry` /
@@ -809,31 +809,31 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
   - 调度入口统一为 `balance_yat_casched()` 在 **CPU0** 调用 `yat_schedule_ajlr(&rq->yat_casched)`。
   - `put_prev_task` 的历史记录改调 dev 版 `yat_add_history_record(cpu, job_id, now, delta)`。
   - 文件行尾由 CRLF 统一为 **LF**。
-  - 决策与执行明细见 [`docs/CONFLICT_ANALYSIS.md`](docs/CONFLICT_ANALYSIS.md) §7–§8。
-- [`linux-6.8-main/include/linux/sched/yat_casched.h`](linux-6.8-main/include/linux/sched/yat_casched.h)：
+  - 决策与执行明细见 [`docs/CONFLICT_ANALYSIS.md`](../docs/CONFLICT_ANALYSIS.md) §7–§8。
+- [`linux-6.8-main/include/linux/sched/yat_casched.h`](../linux-6.8-main/include/linux/sched/yat_casched.h)：
   补齐 3 条外部链接声明（`yat_create_job_for_task` / `yat_complete_task_job` / `yat_create_test_dag`），
   头文件声明函数数达 **33**，「接口泄漏」清单清零。
-- [`docs/EXPERIMENT_REPORT.md`](docs/EXPERIMENT_REPORT.md)：**模拟器实验报告**——含实验目的、
+- [`docs/EXPERIMENT_REPORT.md`](../docs/EXPERIMENT_REPORT.md)：**模拟器实验报告**——含实验目的、
   环境、参数与任务集生成方法、算法/CRP 模型公式、指标定义、总体与分利用率统计、
   4 例失败案例分析、图表说明、58 项单测覆盖、有效性威胁（模型内建缓存收益、
   WFD 命中率截断估算、单种子无显著性检验等）与复现命令。
 
 - **文档体系**：新增 `docs/` 目录，包含文档索引、架构说明、目录详解、开发指南、
   冲突分析、路线图与归档说明。
-  - [`docs/README.md`](docs/README.md)
-  - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-  - [`docs/DIRECTORY.md`](docs/DIRECTORY.md)
-  - [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
-  - [`docs/CONFLICT_ANALYSIS.md`](docs/CONFLICT_ANALYSIS.md)
-  - [`docs/ROADMAP.md`](docs/ROADMAP.md)
-  - [`docs/archive/README.md`](docs/archive/README.md)
-- **顶层编排**：[`Makefile`](Makefile)（`make help` / `check` / `symbol-check` / `simulator*` / `visualize` / `tree` / `clean`）。
-- **仓库运维脚本**：[`scripts/check_repo.sh`](scripts/check_repo.sh)（冲突标记 / 空文件 / 关键文件健康检查）。
-- **符号一致性检查脚本**：[`scripts/check_symbols.sh`](scripts/check_symbols.sh)
+  - [`docs/README.md`](../docs/README.md)
+  - [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md)
+  - [`docs/DIRECTORY.md`](../docs/DIRECTORY.md)
+  - [`docs/DEVELOPMENT.md`](../docs/DEVELOPMENT.md)
+  - [`docs/CONFLICT_ANALYSIS.md`](../docs/CONFLICT_ANALYSIS.md)
+  - [`docs/ROADMAP.md`](../docs/ROADMAP.md)
+  - [`docs/archive/README.md`](../docs/archive/README.md)
+- **顶层编排**：[`Makefile`](../Makefile)（`make help` / `check` / `symbol-check` / `simulator*` / `visualize` / `tree` / `clean`）。
+- **仓库运维脚本**：[`scripts/check_repo.sh`](../scripts/check_repo.sh)（冲突标记 / 空文件 / 关键文件健康检查）。
+- **符号一致性检查脚本**：[`scripts/check_symbols.sh`](../scripts/check_symbols.sh)
   （核对 `yat_casched.h` 声明与 `yat_casched.c` 定义；容忍已知待决策项，暴露新增缺口）。
   - 区分 `static`（文件内私有）与外部链接，避免把私有函数误报为「接口泄漏」；
   - 新增检查 **[C] 链接属性一致性**：捕获「`static` 原型 ↔ 非 `static` 定义」的编译级缺陷。
-- **模拟器单元测试**：[`simulator/tests/YatSimulatorTest.java`](simulator/tests/YatSimulatorTest.java)
+- **模拟器单元测试**：[`simulator/tests/YatSimulatorTest.java`](../simulator/tests/YatSimulatorTest.java)
   （零依赖、无需 JUnit）——覆盖 `Node` 实体约束、`RecencyProfileReal` 的
   L1/L2/L3/内存命中→执行时间映射、`WFD` 最差适配与重置、`CacheAware_v2` 契约，共 30 项断言。
   通过 `make -C simulator test` 运行，并已纳入 `verify` 与 CI。
@@ -843,40 +843,40 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
   **故障叠加**（命中×1.5）、Speedup/Benefit 的 **灵敏度阈值**（严格 `>0.5`）、
   **算法名精确匹配**差异、Makespan/负载均衡/CPU 利用率的**确定性**与**顺序无关（对称）性**。
   断言总数由 30 提升至 **58**。
-- **依赖审计报告**：[`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md)
+- **依赖审计报告**：[`docs/DEPENDENCIES.md`](../docs/DEPENDENCIES.md)
   （`jdeps` + 源码 `import` 双重审计）：`simulator/lib/` 共 30 个 JAR（约 77 MB），
   仅 `commons-math3-3.6.1.jar`（约 2.2 MB）被真实依赖，其余 29 个（≈97%）为死依赖。
   **该 29 个死依赖已在独立变更中实际移除**（见「移除」小节）。
-- **跨平台模拟器构建**：[`simulator/Makefile`](simulator/Makefile) 由 Windows `cmd` 语法改写为
+- **跨平台模拟器构建**：[`simulator/Makefile`](../simulator/Makefile) 由 Windows `cmd` 语法改写为
   可移植 GNU Make（自动识别 OS、JDK、类路径分隔符），保留 `build.bat` 作为 Windows 入口。
 - **可复现实验参数化**：`AlgorithmComparisonExperiment` 支持 `--cores/--cases/--tasks/--seed/--no-viz`
   命令行参数；修复用例在利用率等级间的**整数除零/分布不均**问题；随机种子可复现。
 - **贡献规范**：[`CONTRIBUTING.md`](CONTRIBUTING.md)（分支模型、提交规范、代码风格、文档同步要求）。
-- **许可证说明**：[`LICENSE`](LICENSE)（分模块说明）。
-- **持续集成**：[`.github/workflows/ci.yml`](.github/workflows/ci.yml)（仓库健康检查 + 模拟器编译校验）。
-- **编辑器统一配置**：[`.editorconfig`](.editorconfig)。
+- **许可证说明**：[`LICENSE`](../LICENSE)（分模块说明）。
+- **持续集成**：[`.github/workflows/ci.yml`](../.github/workflows/ci.yml)（仓库健康检查 + 模拟器编译校验）。
+- **编辑器统一配置**：[`.editorconfig`](../.editorconfig)。
 
 ### 变更（Changed）
 
 - [`README.md`](README.md)：新增「文档导航」与冲突警示，补充顶层工程文件说明；
   **CI 徽章 OWNER 占位符替换为 `mafuquan`**（`https://github.com/mafuquan/Yat-CAShed`）。
 - [`README.md`](README.md)：`yat_casched.c` 的冲突警示由「⚠️ 未解决」改为「✅ 已按路线 A 解决」，
-  并补充 [`docs/EXPERIMENT_REPORT.md`](docs/EXPERIMENT_REPORT.md) 导航项。
-- [`scripts/check_repo.sh`](scripts/check_repo.sh)：**移除 `KNOWN_CONFLICT_FILES` 冲突白名单**——
+  并补充 [`docs/EXPERIMENT_REPORT.md`](../docs/EXPERIMENT_REPORT.md) 导航项。
+- [`scripts/check_repo.sh`](../scripts/check_repo.sh)：**移除 `KNOWN_CONFLICT_FILES` 冲突白名单**——
   冲突已全部解决，此后任何冲突标记（含 `yat_casched.c`）一律阻断。
-- [`.github/workflows/ci.yml`](.github/workflows/ci.yml)：冲突守卫同步取消白名单，
+- [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)：冲突守卫同步取消白名单，
   输出文案改为「✅ 未发现任何冲突标记」。
-- 同步更新文档中过时的冲突描述：[`docs/README.md`](docs/README.md)、
-  [`docs/DIRECTORY.md`](docs/DIRECTORY.md)、[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)、
-  [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)、[`docs/ROADMAP.md`](docs/ROADMAP.md)、
+- 同步更新文档中过时的冲突描述：[`docs/README.md`](../docs/README.md)、
+  [`docs/DIRECTORY.md`](../docs/DIRECTORY.md)、[`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md)、
+  [`docs/DEVELOPMENT.md`](../docs/DEVELOPMENT.md)、[`docs/ROADMAP.md`](../docs/ROADMAP.md)、
   [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ### 修复（Fixed）
 
-- **论文构建链修复**（[`Makefile`](Makefile) 的 `report` 目标 + 论文源）：
-  - [`report/paper/Yat-CAShed.tex`](report/paper/Yat-CAShed.tex)：`\input{chapters/...}`
+- **论文构建链修复**（[`Makefile`](../Makefile) 的 `report` 目标 + 论文源）：
+  - [`report/paper/Yat-CAShed.tex`](../report/paper/Yat-CAShed.tex)：`\input{chapters/...}`
     指向**不存在的子目录**（章节文件实际平铺在 `report/paper/` 下），改为平铺文件名。
-  - [`report/paper/后期重写版/chapter4-theory.tex`](report/paper/后期重写版/chapter4-theory.tex)：替换 `lmroman10-bold`
+  - `report/paper/后期重写版/chapter4-theory.tex`（该八章版已被七章版取代并从仓库移除，历史见 git）：替换 `lmroman10-bold`
     无字形的字符 —— 8 处 `✓`（U+2713）改为 `\checkmark`，1 处 `🎯`（U+1F3AF）删除。
   - `make report` 改为 `latexmk -xelatex -halt-on-error`（无 `latexmk` 时回退两遍 `xelatex`），
     失败即非零退出，不再「构建成功但缺字/缺页」。
@@ -926,8 +926,8 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 - **移除 29 个未使用 JAR 依赖**（`simulator/lib/`，约 75 MB）：
   移除前先跑 `make simulator-verify` 建立基线，移除后 `58/58` 断言通过、
   全量实验输出**逐位一致**；`lib/` 体积由 **77 MB → 2.2 MB**，
-  仅保留 [`commons-math3-3.6.1.jar`](simulator/lib/commons-math3-3.6.1.jar)。
-  清单与审计方法见 [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md)。
+  仅保留 [`commons-math3-3.6.1.jar`](../simulator/lib/commons-math3-3.6.1.jar)。
+  清单与审计方法见 [`docs/DEPENDENCIES.md`](../docs/DEPENDENCIES.md)。
   29 个 JAR 均已被 git 跟踪，可随时从历史回滚。
 - 删除 0 字节空文件：
   - `linux-6.8-main/boot_test_scripts/yat_scheduler_test.c`
@@ -951,10 +951,10 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
     （这是一个真实的漏调度缺陷）、`yat_ready_pool_destroy()` 标记 `__maybe_unused`。
   - 注：`CONFIG_SMP=y` 为硬性前提（`sched_class` 的 `balance`/`select_task_rq`/`pick_task`
     等成员与 `rq::cpu` 均在 `#ifdef CONFIG_SMP` 内）。
-- **仓库完整性修复**（详见 [docs/CONFLICT_ANALYSIS.md](docs/CONFLICT_ANALYSIS.md) §8.6）：
-  - 新增 [`/.gitattributes`](.gitattributes)：`* text=auto eol=lf` + 二进制白名单，
+- **仓库完整性修复**（详见 [docs/CONFLICT_ANALYSIS.md](../docs/CONFLICT_ANALYSIS.md) §8.6）：
+  - 新增 [`/.gitattributes`](../.gitattributes)：`* text=auto eol=lf` + 二进制白名单，
     并把内核树内的二进制例外排在通用规则**之后**（`gitattributes` 是后者覆盖前者）。
-  - 新增 [`scripts/normalize_eol.py`](scripts/normalize_eol.py)：全树 CRLF→LF，
+  - 新增 [`scripts/normalize_eol.py`](../scripts/normalize_eol.py)：全树 CRLF→LF，
     `converted=81146 binary_skipped=4 failed=0`。
   - 从上游 linux-6.8.0 补齐 **1487 个**丢失文件（1326 `.S` + 110 `.tc` + 22 `.log`
     + 9 `.h` + 5 `.c` + 4 `.py` + 3 `.pm` + 其余），并删除 1 个 0 字节占位 `.tex`。
@@ -983,7 +983,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
     `init/Kconfig`、`init_task.c`、`main.c`、`vmlinux.lds.h`、`realmode/init.c`、
     `sched/Makefile`、`uapi/sched.h`、`include/linux/sched.h`），
     全部是有意为之的 Yat 改动——「我们改了什么」有了机械可验证的边界。
-    详见 [docs/CONFLICT_ANALYSIS.md](docs/CONFLICT_ANALYSIS.md) §8.6.7。
+    详见 [docs/CONFLICT_ANALYSIS.md](../docs/CONFLICT_ANALYSIS.md) §8.6.7。
 - `make -C simulator test` → **58 项断言全部通过**。
 - `make -C simulator verify` → 编译通过、依赖自检通过、单测通过、快速实验通过。
 - `make -C simulator run-quick`（种子 42）：Makespan 平均改善 **17.36%**，
@@ -1000,7 +1000,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 - `make check` / `make symbol-check` 均退出码 0。
 - `make docs-check` → **25 个 Markdown 文件 / 182 条链接 / 失效 0 条**。
 - `make report`（latexmk + xelatex）→ **25 页 PDF，0 error / 0 missing character**。
-- CI（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）已接入上述全部检查与模拟器回放。
+- CI（[`.github/workflows/ci.yml`](../.github/workflows/ci.yml)）已接入上述全部检查与模拟器回放。
 
 ### 已知遗留（Known Issues）
 
@@ -1010,12 +1010,12 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 - ~~整树 CRLF 未在仓库内修正~~ → **已修复**：81146 个文件转 LF，`.gitattributes`
   固化规则；1225 个脚本补 `100755`；1326 个 `.S` + 110 个 `.tc` + 其余共 1487 个
   文件已补齐入库。**全新 clone 直接 `make vmlinux` 一次通过**（0 error / 0 warning）。
-  详见 [docs/CONFLICT_ANALYSIS.md](docs/CONFLICT_ANALYSIS.md) §8.6。
+  详见 [docs/CONFLICT_ANALYSIS.md](../docs/CONFLICT_ANALYSIS.md) §8.6。
 - **历史提交仍含 CRLF**：本次只修正了 HEAD 之后的内容；若需彻底清理历史，
   需 `git filter-repo` 之类的重写（会影响所有 fork，暂不做）。
 - **锁序需审查**：`balance_yat_casched()`（CPU0）在持 `yat_pool_lock` 时再 `rq_lock(target)`，
   与 `global_dag_lock` / `yat_accel_table.lock` 的相对顺序需用 `lockdep` 验证
-  （见 [`docs/ROADMAP.md`](docs/ROADMAP.md) A5）。
+  （见 [`docs/ROADMAP.md`](../docs/ROADMAP.md) A5）。
 
 ## 2026-10-24 指标与论文证据修补
 - 修复负载均衡度负值及代理截止期释放时间/溢出问题，新增四项回归断言（106 项通过）。

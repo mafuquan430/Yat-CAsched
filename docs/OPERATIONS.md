@@ -170,7 +170,7 @@ git status --porcelain
 - [ ] 改了内核受管文件 → 补丁已重新生成且 `patch-selftest` 通过
 - [ ] 改了测试脚本 → `bash -n` 通过，并至少跑过一次「快速冒烟」
 - [ ] 文档中出现的数字均来自**本次实测**，不是上一次的残留
-- [ ] 提交信息遵循 [`../CONTRIBUTING.md`](../CONTRIBUTING.md) §2（`feat/fix/test/docs/chore` + 中文描述）
+- [ ] 提交信息遵循 [`CONTRIBUTING.md`](CONTRIBUTING.md) §2（`feat/fix/test/docs/chore` + 中文描述）
 
 ---
 

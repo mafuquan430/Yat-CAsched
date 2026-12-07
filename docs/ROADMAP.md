@@ -425,9 +425,9 @@ smp=4，kernel #14）：
   内核代码标识符（`yat_casched`、`SCHED_YAT_CASCHED`）是独立命名空间，不跟显示名。
 - ✅ **单一事实来源**：两份“完整实现文档”已 `git mv` 到 [`docs/archive/`](archive/README.md)，
   加归档 banner、正文保留原样（不跟随后续修改）；事实来源收敛到 `yat_casched.c` / `ARCHITECTURE.md` / `CHANGELOG.md`。
-- ✅ **变更日志**：[`CHANGELOG.md`](../CHANGELOG.md) 已就位（Keep a Changelog 风格，含 `Unreleased` 段与「已知遗留」）。
+- ✅ **变更日志**：[`CHANGELOG.md`](CHANGELOG.md) 已就位（Keep a Changelog 风格，含 `Unreleased` 段与「已知遗留」）。
 - ✅ **LICENSE**：[`LICENSE`](../LICENSE) 已分模块澄清——内核新增/修改文件 GPL-2.0；模拟器与自有文档明确为学术研究与教学使用（保留所有权利）；第三方素材（参考论文 PDF、`simulator/lib/*.jar`）归属各自作者。
-- ✅ **CONTRIBUTING.md**：[`CONTRIBUTING.md`](../CONTRIBUTING.md) 已含分支模型、`feat:/fix:/chore:` 提交规范、提交前检查清单、文档同步矩阵。
+- ✅ **CONTRIBUTING.md**：[`CONTRIBUTING.md`](CONTRIBUTING.md) 已含分支模型、`feat:/fix:/chore:` 提交规范、提交前检查清单、文档同步矩阵。
 - ✅ **CI**：[`.github/workflows/ci.yml`](../.github/workflows/ci.yml) 已覆盖 ①冲突标记 ②模拟器编译与回放 ③**文档链接检查**（`scripts/check_docs.py`）。
 - ✅ **文档门禁**：`make docs-check`（25 文件 / 261 链接 / 0 失效），与 `make check`、`make symbol-check`
   一并由 `make verify-all` 串联。

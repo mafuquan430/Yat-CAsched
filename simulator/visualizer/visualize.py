@@ -10,7 +10,7 @@ Features:
 - Third chart: Execution time comparison and win rate analysis
 
 Author: Cache-Aware Task Scheduling System
-Date: June 19, 2025
+Date: June 19
 """
 
 import os
@@ -551,7 +551,7 @@ class AlgorithmVisualizer:
 def main():
     """Main function"""
     print("🚀 Cache-Aware vs WFD Algorithm Performance Visualization Analysis Program v2.0")
-    print("📅 Experiment Date: June 19, 2025")
+    print("📅 Experiment Date: June 19")
     print("🔄 Features: Redesigned unified visualization analysis tool")
     print("📊 Functions: Makespan analysis, Cache hit rate analysis, Execution time and win rate analysis")
     print()

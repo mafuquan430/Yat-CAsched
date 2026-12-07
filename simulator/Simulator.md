@@ -146,7 +146,7 @@ make all          # Linux/macOS
 
 ```text
 🚀 Cache-Aware vs WFD Algorithm Performance Comparison Visualization Program v2.0
-📅 Experiment Date: June 20, 2025
+📅 Experiment Date: June 20
 🔄 Features: Redesigned unified visualization analysis tool
 📊 Functions: Makespan analysis, Cache hit rate analysis, Execution time and win rate analysis
 
@@ -1270,7 +1270,7 @@ static double[] confidenceInterval(double[] xs) {
 
 > **为什么不能用 1.96**：n=5 时 `t(0.975,4)=2.776` 是 1.96 的 **1.42 倍**。
 > 用 1.96 会把区间低估约 29%，足以把「不显著」误报成「显著」。
-> 早期版本确实用了 1.96，已改为查表，见 [`CHANGELOG.md`](../CHANGELOG.md)。
+> 早期版本确实用了 1.96，已改为查表，见 [`CHANGELOG.md`](../docs/CHANGELOG.md)。
 
 这些详细的计算方法确保了性能评估的科学性和准确性，为算法比较提供了可靠的量化依据。
 
@@ -1428,7 +1428,7 @@ CacheAware_v2 内部对负载均衡项给了权重，但**任务落点由缓存�
 - **样本规模**：100 个独立测试案例 × 每例 60 任务；另做 5 种子（42–46）稳健性检验
 - **置信水平**：95%，半宽 = `t(0.975, n−1) · SD/√n`
   - n=100 时 t≈1.984（≈1.96）；n=5 时 t=2.776，是 1.96 的 1.42 倍
-  - 早期版本一律用 1.96，导致 n=5 的区间被低估约 29%，已修正（见 [`CHANGELOG.md`](../CHANGELOG.md)）
+  - 早期版本一律用 1.96，导致 n=5 的区间被低估约 29%，已修正（见 [`CHANGELOG.md`](../docs/CHANGELOG.md)）
   - 修正后结论方向不变（Makespan/胜率 CI 跨 0），但命中率区间 [+0.04, +0.72] pp 仅为勉强不含 0
 - **检验方式**：逐用例**配对**比较（同一任务集、同一随机种子）＋ 比值均值；不以"先各自求均值再比"作为结论依据
 - **效应量**：配对差分的 SD 为 7.70%，远超均值 0.39%，即效应量极小
@@ -1825,7 +1825,7 @@ public class ResultValidationStandards {
 
 ## 📅 版本更新日志
 
-### v2.0 (2025-06-20) - 全新可视化引擎
+### v2.0 - 全新可视化引擎
 
 #### 🚀 主要新功能
 
