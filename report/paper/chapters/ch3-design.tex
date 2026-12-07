@@ -17,12 +17,12 @@ Yat-CASched 的目标是成为一款面向多核实时系统的、基于 Linux �
 
 \subsection{分层架构}
 
-整体架构分为两大部分（图~\ref{fig:arch}）：在内核态运行的 Yat-CASched 内核架构，和在用户态用于开发与验证的仿真与测试平台。两部分协同工作，构成从开发、部署到验证的闭环。
+整体架构分为两大部分：在内核态运行的 Yat-CASched 内核架构，和在用户态用于开发与验证的仿真与测试平台。两部分协同工作，构成从开发、部署到验证的闭环。内核侧的决策数据流如图~\ref{fig:arch} 所示：历史调度日志记录每个作业在各核心上的执行历史，据此维护加速表（SUT）；新的就绪作业进入就绪队列后，多 DAG 调度器按 SUT 估算各候选核心上的加速比，选出目标核心并派发执行，执行结果再写回日志，形成闭环。
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.86\textwidth]{fig-arch.png}
-\caption{Yat-CASched 项目分层架构：内核侧（数据结构、调度算法、框架集成、跟踪调试）与用户侧（仿真、测试、可视化）}
+\caption{Yat-CASched 缓存感知调度系统架构：历史调度日志 → 加速表（SUT）→ 多 DAG 调度 → 就绪队列，执行结果回写日志}
 \label{fig:arch}
 \end{figure}
 

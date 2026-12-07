@@ -103,7 +103,7 @@
       </figure>
       <figure class="figure">
         <img src="assets/crp-curve.png" alt="CRP 模型加速比曲线" loading="lazy">
-        <figcaption>CRP 模型：加速比随归一化重用距离呈分段线性下降</figcaption>
+        <figcaption>CRP 模型：加速比随归一化重用距离的变化（实测散点 + 拟合曲线）</figcaption>
       </figure>
     </div>
 
@@ -132,8 +132,8 @@
     </p>
 
     <figure class="figure wide">
-      <img src="assets/arch.png" alt="Yat-CASched 项目分层架构" loading="lazy">
-      <figcaption>内核侧（数据结构 · 调度算法 · 框架集成 · 跟踪调试）与用户侧（仿真 · 测试 · 可视化）</figcaption>
+      <img src="assets/arch.png" alt="Yat-CASched 缓存感知调度系统架构" loading="lazy">
+      <figcaption>决策数据流：历史调度日志 → 加速表（SUT）→ 多 DAG 调度 → 就绪队列，执行结果回写日志</figcaption>
     </figure>
 
     <ol class="steps">
