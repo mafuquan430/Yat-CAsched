@@ -4,52 +4,47 @@
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{fancyvrb}           % 支持中文代码块
+\usepackage{fancyvrb}
 \usepackage{longtable}
 \usepackage{booktabs}
-\usepackage{array}           % >{...}p{} 列格式（表格左对齐，避免中文字距被拉伸）
+\usepackage{array}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
+\usepackage{indentfirst}
 
-% 文档里有大量 \texttt{} 长标识符（路径、函数名、CSV 列名），
-% 中文断行规则又不在这些 token 内部断，容易溢出。
-% 放宽段内伸缩并给出应急伸展量，避免出现明显出界的行。
+\graphicspath{{figures/}{img/}}
+
 \setlength{\emergencystretch}{3em}
 \sloppy
 
-% \autoref 的默认英文名换成中文，避免正文出现 "Table 6" 与题注 "表 6" 混排
 \renewcommand{\figureautorefname}{图}
 \renewcommand{\tableautorefname}{表}
 \renewcommand{\sectionautorefname}{节}
 \renewcommand{\subsectionautorefname}{节}
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
+\setlength{\parindent}{2em}
+\usepackage{zhnumber}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{amssymb}
-\usepackage{algorithm2e}        % 支持algorithm[H]参数
-\usepackage{tcolorbox}          % 彩色文本框
-\tcbuselibrary{most}            % 加载所有tcolorbox库
-\usepackage{tikz}               % 支持绘图
-\usetikzlibrary{shapes,arrows,arrows.meta,positioning}  % tikz图形库
+\usepackage{algorithm2e}
+\usepackage{tcolorbox}
+\tcbuselibrary{most}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,arrows.meta,positioning}
 
-% algorithm2e配置
 \SetAlgorithmName{算法}{算法}{算法列表}
 \SetKwComment{Comment}{$\triangleright$\ }{}
 \SetAlgoLined
 
-% 定义简单的代码环境支持中文
 \newenvironment{code}
 {\verbatim}
 {\endverbatim}
 
-%\newcommand{\college}{中山大学计算机学院}
 \newcommand{\projname}{Proj 59 -- 面向多核实时系统的轻量化缓存感知型调度方法及实现}
-\newcommand{\reporttitle}{Yat-CASched设计开发文档}
+\newcommand{\reporttitle}{Yat-CASched 设计开发文档}
 \newcommand{\teamno}{T202510558995172}
 \newcommand{\teamname}{从容应队}
 \newcommand{\projid}{Proj59}
@@ -58,61 +53,45 @@
 \newcommand{\projadvisor}{谢秀奇（华为）、成坚（华为）}
 \newcommand{\school}{中山大学}
 
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
 
-% 设置页眉
-\fancyhead[L]{\kaishu \projid}      % 左侧页眉显示项目编号
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu \teamname} % 右侧页眉显示队伍名称
+\fancyhead[L]{\kaishu \projid}
+\fancyhead[C]{\kaishu \reporttitle}
+\fancyhead[R]{\kaishu \teamname}
 
-% 设置页脚
-% 页脚只写当前页码：lastpage 在 ctex/xetex 下会把总页数算成"正文最后一页"，
-% 与参考文献页对不上（实测 24 页的文档显示"共 23 页"）。宁可少一个数字，也不印错。
 \fancyfoot[C]{第 \thepage 页}
 
-% 去除页眉页脚与正文之间的分隔线
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% 设置文档背景颜色
-\definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
-\definecolor{NavyBlue}{RGB}{0,0,128} % 添加颜色定义
-\definecolor{lightblue}{RGB}{173,216,230} % 定义浅蓝色
-\definecolor{lightgreen}{RGB}{144,238,144} % 定义浅绿色
-% \pagecolor{mybgcolor} % 设置背景颜色
+\definecolor{mybgcolor}{RGB}{0, 0, 0}
+\definecolor{NavyBlue}{RGB}{0,0,128}
+\definecolor{lightblue}{RGB}{173,216,230}
+\definecolor{lightgreen}{RGB}{144,238,144}
 
 \begin{document}
 
-% 封面
 \hypersetup{pageanchor=false}
-\input{cover.tex}
+\input{chapters/cover.tex}
 \hypersetup{pageanchor=true}
 
-% 摘要
-\input{abstract.tex}
+\input{chapters/abstract.tex}
 
 \newpage
-
-% 目录
 \tableofcontents
-
-% 添加一级目录链接
-\input{navigation.tex}
-
+\input{chapters/navigation.tex}
 \newpage
 
-% 各章节内容
-\input{chapter1-intro.tex}
-\input{chapter2-realtime.tex}
-\input{chapter3-design.tex}
-\input{chapter4-theory.tex}
-\input{chapter5-kernel.tex}
-\input{chapter6-test.tex}
-\input{chapter7-difficulties.tex}
-\input{chapter8-conclusion.tex}
+\input{chapters/ch1-intro.tex}
+\input{chapters/ch2-theory.tex}
+\input{chapters/ch3-design.tex}
+\input{chapters/ch4-kernel.tex}
+\input{chapters/ch5-results.tex}
+\input{chapters/ch6-later.tex}
+\input{chapters/ch7-outlook.tex}
 
 \newpage
-\input{references.tex}
+\input{chapters/references.tex}
 
 \end{document}

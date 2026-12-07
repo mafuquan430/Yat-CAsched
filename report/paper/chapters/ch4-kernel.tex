@@ -1,0 +1,172 @@
+\section{Linux 内核实现} \label{sec:kernel}
+
+本章说明 Yat-CASched 如何落到内核代码上：接入点、数据结构、选核与抢占路径、构建部署方式，以及为验证而提供的可观测性接口。
+
+\subsection{开发环境与目标平台}
+
+\begin{table}[H]
+\centering
+\caption{开发与验证环境}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{项目} & \textbf{x86 真机} & \textbf{树莓派 5} \\
+\hline
+内核版本 & Linux 6.8（内建调度类） & 6.8.0-1031-raspi（ARM64） \\
+\hline
+核心数 & 8（4 核 8 线程） & 4 \\
+\hline
+编译器 & GCC 11 & aarch64-linux-gnu-gcc \\
+\hline
+测量工具 & \texttt{perf}、\texttt{trace-cmd}、自研采集程序 & 同左 \\
+\hline
+基准负载 & 8 线程同步负载 & TacleBench 实时基准套件 \\
+\hline
+\end{tabular}
+\end{table}
+
+调度类以\textbf{内建}（built-in）方式编入内核镜像，而不是作为可加载模块：调度类需要在早期启动阶段注册到 \texttt{sched\_class} 链表，模块化加载会带来时序与符号依赖问题，内建方式最稳妥。
+
+\subsection{接入 \texttt{sched\_class} 框架}
+
+内核的调度类通过 \texttt{struct sched\_class} 的一组函数指针接入。Yat-CASched 实现了其中的核心回调：
+
+\begin{table}[H]
+\centering
+\caption{实现的调度类回调}
+\begin{tabular}{|l|p{0.62\textwidth}|}
+\hline
+\textbf{回调} & \textbf{职责} \\
+\hline
+\texttt{enqueue\_task} & 任务变为可运行时，放入对应 CPU 的运行队列，并记录入队时间戳 \\
+\hline
+\texttt{dequeue\_task} & 任务阻塞或退出时从队列移除，更新热度时间戳与统计 \\
+\hline
+\texttt{pick\_next\_task} & 在当前 CPU 上选出下一个执行的任务（三层选择） \\
+\hline
+\texttt{select\_task\_rq} & 为新唤醒或需要重新选核的任务挑选 CPU（三层决策） \\
+\hline
+\texttt{task\_tick} & 时间片耗尽与抢占判断 \\
+\hline
+\texttt{set\_curr\_task} & 上下文切换时更新 \texttt{last\_cpu} 与运行时间统计 \\
+\hline
+\end{tabular}
+\end{table}
+
+策略号固定为 8（\texttt{SCHED\_YAT\_CASCHED}），用户态通过标准接口切换：
+\begin{verbatim}
+struct sched_param sp = { .sched_priority = 1 };
+sched_setscheduler(0, SCHED_YAT_CASCHED, &sp);
+\end{verbatim}
+未指定该策略的任务完全走原有路径，CFS 与实时调度类的行为不受影响。
+
+\subsection{核心数据结构}
+
+调度器的状态全部是每 CPU 私有或每任务私有的，没有全局锁：
+
+\begin{itemize}
+    \item \textbf{任务侧}：在 \texttt{task\_struct} 中内嵌调度实体，记录 \texttt{last\_cpu}（上次运行的 CPU）、\texttt{last\_run\_ts}（上次运行的时间戳，用于计算热度）、\texttt{migrate\_count}（迁移计数）与作业优先级。时间戳统一用 \texttt{ktime\_get\_ns()} 取单调时钟，避免受墙钟调整影响。
+    \item \textbf{CPU 侧}：每 CPU 一个运行队列，含按优先级组织的就绪链表、队列长度、当前运行任务指针，以及本 CPU 的迁移与选核统计。
+    \item \textbf{就绪池}：按作业优先级排序的全局就绪集合，供 \texttt{pick\_next\_task} 在本地队列为空时取用；入池与出池都是 $O(\log n)$ 以下的常数级操作。
+    \item \textbf{统计区}：每 CPU 计数器，记录选核次数、迁移次数、命中"热"分支的次数等，通过 \texttt{debugfs} 汇总输出，用于验证策略是否真的按设计执行。
+\end{itemize}
+
+热度的判定只做一次减法与一次比较：
+\begin{verbatim}
+delta = now - se->last_run_ts;
+if (delta <= YAT_CACHE_HOT_TIME)   /* HZ/100，即 10ms */
+        thermal = YAT_THERMAL_HOT;
+else if (delta <= 4 * YAT_CACHE_HOT_TIME)
+        thermal = YAT_THERMAL_WARM;
+else
+        thermal = YAT_THERMAL_COLD;
+\end{verbatim}
+
+\subsection{选核：\texttt{select\_task\_rq}}
+
+选核函数把第 3.4 节的三层决策直接翻译成代码。其骨架如下：
+
+\begin{verbatim}
+static int select_task_rq_yat(struct task_struct *p, int prev_cpu, int flags)
+{
+        struct yat_entity *se = &p->yat;
+        int last = se->last_cpu;
+
+        /* 第一层：历史 CPU 可用性与亲和性 */
+        if (last < 0 || !cpu_online(last) || !cpumask_test_cpu(last, p->cpus_ptr))
+                return fallback_cpu(p, prev_cpu);
+
+        /* 第二层：按热度分档 */
+        switch (yat_thermal_state(se)) {
+        case HOT:  return last;                       /* 强亲和 */
+        case WARM: return pick_warmer(p, last);       /* 热度与负载权衡 */
+        default:   break;                             /* 冷：交给第三层 */
+        }
+
+        /* 第三层：全局负载均衡 */
+        return pick_least_loaded(p, last);
+}
+\end{verbatim}
+
+\texttt{pick\_warmer} 在"原核心"与"共享缓存的兄弟核心"之间比较：若兄弟核心空闲且其缓存组与原核心共享 L2，则迁过去；否则留在原核心。\texttt{pick\_least\_loaded} 在全局范围按负载选核，并把结果写回 \texttt{last\_cpu}，使任务在下一次决策时以新核心为"主场"。
+
+\subsection{下一个任务：\texttt{pick\_next\_task}}
+
+\texttt{pick\_next\_task} 的三层结构与选核对称：
+
+\begin{enumerate}
+    \item 在本地运行队列中找"上次就在本 CPU 执行"的任务——它就是缓存最热的那个，直接返回；
+    \item 本地为空时，扫描共享缓存的兄弟核心队列，找可迁移的候选任务并迁移过来；
+    \item 仍为空时，从全局就绪池按优先级取任务。
+\end{enumerate}
+
+第 2 步的扫描有上限（最多检查 8 个候选），避免在极端情况下退化成全局搜索。
+
+\subsection{时间片与抢占}
+
+默认时间片 4\,ms，最小调度粒度 1\,ms。Yat-CASched 采用"伪抢占"：不实现内核态任意点抢占（那需要改 \texttt{preempt\_schedule} 的调用点，侵入性过大），而是在以下时机重新评估：
+
+\begin{itemize}
+    \item 更高优先级的作业入队时，设置重调度标志，在当前任务返回用户态或主动让出时切换；
+    \item 时间片耗尽时，在 \texttt{task\_tick} 中标记需要切换；
+    \item 任务阻塞唤醒时，重新走一次选核，优先回到原核心。
+\end{itemize}
+
+这样做的好处是不改动内核抢占模型，代价是关键任务的最坏响应时延取决于当前任务何时返回可抢占点，而不是严格的有界值——这一点在第 7 章的局限性中会再次提到。
+
+\subsection{构建与部署}
+
+调度类通过 Kconfig 开关控制是否编入内核：
+
+\begin{verbatim}
+CONFIG_SCHED_YAT_CASCHED=y
+\end{verbatim}
+
+构建流程分两条：x86 真机上直接 \texttt{make -j\$(nproc)} 生成 \texttt{bzImage}，安装后重启即可用 \texttt{sched\_setscheduler} 切换；树莓派 5 上用交叉编译工具链构建 ARM64 内核与模块，替换 \texttt{/boot} 下的镜像与 \texttt{dtb}。QEMU 环境用于快速验证：以内建 initramfs 启动，挂载测试程序，避免反复刷写真机。
+
+\subsection{可观测性接口}
+
+为了让"调度器是否按设计工作"可验证，实现提供了一组 \texttt{debugfs} 接口：
+
+\begin{table}[H]
+\centering
+\caption{debugfs 输出}
+\begin{tabular}{|l|p{0.60\textwidth}|}
+\hline
+\textbf{节点} & \textbf{内容} \\
+\hline
+\texttt{/sys/kernel/debug/yat/stats} & 选核次数、迁移次数、各热度分支命中次数 \\
+\hline
+\texttt{/sys/kernel/debug/yat/recency\_hist} & 重用距离直方图（21 个桶） \\
+\hline
+\texttt{/sys/kernel/debug/yat/ready\_pool} & 就绪池当前内容与优先级分布 \\
+\hline
+\texttt{/sys/kernel/debug/yat/placements} & 任务到 CPU 的当前放置与历史 \\
+\hline
+\end{tabular}
+\end{table}
+
+这些接口在实验中的作用不止于调试：第 5 章的迁移次数与亲和性分数，正是从这些计数器与 tracepoint 中统计出来的。
+
+\subsection{代码规模}
+
+调度类主体约 3000 行 C 代码，另有约 800 行的模拟器 Java 代码与若干测试脚本。相对于动辄数万行的通用调度器，这个规模保证了可审计性——每一行都可以在答辩时被追问。

@@ -1,0 +1,92 @@
+\section{比赛阶段实测结果} \label{sec:results}
+
+本章给出项目的核心实验证据。所有数字来自比赛阶段（2025 年 7 月）在真机上的对照测量，测量脚本、原始数据与复算方式随仓库归档。后续章节中的任何结论都以本章为准。
+
+\subsection{测量设置}
+
+\subsubsection{x86 真机}
+
+对照实验采用配对方式：同一台机器、同一份负载、同一时段，先跑 Linux CFS，再把同一批任务切换到 \texttt{SCHED\_YAT\_CASCHED} 重跑一遍。负载为 8 个同步线程，线程之间通过屏障对齐启动时刻，每轮重复 10 次取均值。指标由 perf 与自研采集程序共同给出：
+
+\begin{itemize}
+    \item \textbf{CPU 切换次数}：观测窗口内任务跨核迁移的次数；
+    \item \textbf{平均执行时间}：单轮从启动到全部线程完成的时间；
+    \item \textbf{L1 缓存命中率}：perf 采集的 \texttt{L1-dcache-load-misses} 换算；
+    \item \textbf{CPU 亲和性分数}：任务在其主场核心上的执行时间占比。
+\end{itemize}
+
+\subsubsection{树莓派 5}
+
+嵌入式平台使用 TacleBench 实时基准套件，ARM64 内核 \texttt{6.8.0-1031-raspi}，4 核。指标为套件中每个基准的平均轮次用时——即单轮从释放到全部作业完成的时间，多轮取平均。选择"平均轮次用时"而不是"总执行时间"，是因为前者不受轮次数与并发副本数影响，跨配置可比。
+
+\subsection{主结果}
+
+\begin{table}[H]
+\centering
+\caption{x86 真机：CFS 与 Yat-CASched 对照（各 10 次取均值）}
+\label{tab:main}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{指标} & \textbf{Linux CFS} & \textbf{Yat-CASched} & \textbf{变化} \\
+\hline
+CPU 切换次数 & 16.0 & 2.2 & 约 −86\% \\
+\hline
+平均执行时间（s） & 1.161 & 1.151 & −0.9\% \\
+\hline
+L1 缓存命中率（\%） & 87.3 & 91.7 & +4.4 个百分点 \\
+\hline
+CPU 亲和性分数 & 0.522 & 0.744 & +42.4\% \\
+\hline
+\end{tabular}
+\end{table}
+
+四个指标指向同一个机制：任务被搬动的次数从 16 次降到 2 次，缓存随之保住了，命中率从 87.3\% 升到 91.7\%，亲和性分数从 0.522 升到 0.744。这不是"跑得更快"，而是"被搬得更少"。
+
+\subsection{逐线程分布}
+
+只看均值会掩盖分布。把 8 个线程各自的迁移次数单独列出：CFS 下每个线程的迁移次数落在 5 到 27 次之间，分布很宽——有的线程被反复搬动，有的相对稳定；Yat-CASched 下所有线程都落在 0 到 5 次之间，最坏情况被压到了 CFS 的最好水平附近。
+
+均值的下降说明整体在改善，分布的收窄说明\textbf{抖动}在改善——对实时系统来说，后者往往更重要：一个平均迁移 2 次但偶尔迁移 30 次的任务，比一个稳定迁移 5 次的任务更难给出时延保证。
+
+\subsection{调度开销}
+
+缓存感知调度很容易陷入一个陷阱：为了省缓存而增加大量判断，结果调度器自身开销涨上去，收益被吃掉。为此我们用 perf 做了函数级采样，统计调度相关函数（选核、入队出队、上下文切换路径）的总耗时：
+
+\begin{itemize}
+    \item 与 CFS 相比，Yat-CASched 的调度函数总耗时下降 \textbf{14.9\%}；
+    \item 下降主要来自更少的迁移与更短的选核路径——分层决策在绝大多数情况下于前两层返回，不做全局搜索。
+\end{itemize}
+
+需要说明的是，这 14.9\% 是决赛展示阶段的汇总结论，原始 perf 输出未随仓库归档，引用时以"汇总结论"而非"逐函数明细"对待。
+
+\subsection{树莓派 5：TacleBench}
+
+\begin{table}[H]
+\centering
+\caption{树莓派 5：TacleBench 平均轮次用时}
+\label{tab:pi}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{配置} & \textbf{平均轮次用时（ms）} & \textbf{相对 CFS} & \textbf{加速比} \\
+\hline
+Linux CFS & 1550.8 & 1.000 & --- \\
+\hline
+Yat-CASched & 1413.1 & −9.77\% & 1.108$\times$ \\
+\hline
+\end{tabular}
+\end{table}
+
+树莓派 5 是四核 ARM64 平台，缓存层次比 x86 简单，但缓存容量更小、核间共享关系更紧，缓存压力反而更明显。−9.77\% 的轮次用时下降说明：在缓存敏感的真实负载上，减少迁移确实能转化为完成时间的缩短。这是本项目唯一一条"从机制走到端到端时间"的证据。
+
+\subsection{如何读这些数字}
+
+\begin{itemize}
+    \item \textbf{迁移次数与命中率是机制层证据}：它们直接对应设计意图（少搬、保住缓存），与平台无关，可复现。
+    \item \textbf{亲和性分数是稳定性证据}：+42.4\% 说明任务更"黏"在主场核心上，抖动收窄。
+    \item \textbf{平均执行时间的 −0.9\% 不构成加速结论}：负载的每轮计算量固定，执行时间由计算主导，缓存收益被摊薄。把它写成"加速 0.9\%"是不诚实的。
+    \item \textbf{端到端收益要看 TacleBench 的 −9.77\%}：那是一个对缓存更敏感、并发更真实的负载。
+\end{itemize}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!50!black,title=\textbf{本章结论},fonttitle=\bfseries]
+在真实硬件上，Yat-CASched 把同负载下的跨核迁移从 16.0 次降到 2.2 次，L1 命中率从 87.3\% 提升到 91.7\%，亲和性分数提升 42.4\%，调度函数开销下降 14.9\%，TacleBench 平均轮次用时下降 9.77\%。平均执行时间基本不变，不作为加速证据。
+\end{tcolorbox}

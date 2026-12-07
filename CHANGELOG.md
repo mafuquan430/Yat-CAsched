@@ -876,7 +876,7 @@ guest **静默挂死**（串口无输出、4 个 vCPU 全部 idle、`jobs_placed
 - **论文构建链修复**（[`Makefile`](Makefile) 的 `report` 目标 + 论文源）：
   - [`report/paper/Yat-CAShed.tex`](report/paper/Yat-CAShed.tex)：`\input{chapters/...}`
     指向**不存在的子目录**（章节文件实际平铺在 `report/paper/` 下），改为平铺文件名。
-  - [`report/paper/chapter4-theory.tex`](report/paper/chapter4-theory.tex)：替换 `lmroman10-bold`
+  - [`report/paper/后期重写版/chapter4-theory.tex`](report/paper/后期重写版/chapter4-theory.tex)：替换 `lmroman10-bold`
     无字形的字符 —— 8 处 `✓`（U+2713）改为 `\checkmark`，1 处 `🎯`（U+1F3AF）删除。
   - `make report` 改为 `latexmk -xelatex -halt-on-error`（无 `latexmk` 时回退两遍 `xelatex`），
     失败即非零退出，不再「构建成功但缺字/缺页」。

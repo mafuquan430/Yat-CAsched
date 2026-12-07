@@ -89,7 +89,7 @@ Yat-CAShed/
     ├── paper/                   # 毕业设计 LaTeX 源码（章节文件与主文件平铺）
     │   ├── Yat-CAShed.tex       # 主文件（\input 扁平文件名）
     │   ├── cover.tex / abstract.tex / navigation.tex / references.tex
-    │   ├── chapter1-intro.tex … chapter7-difficulties.tex
+    │   ├── chapters/ch1-intro.tex … ch7-outlook.tex
     │   ├── Yat-CAShed.pdf       # make report 产物（不纳入版本控制）
     │   ├── yat_CAsched.pdf      # 历史成品（留档）
     │   └── img/SYSULogo.png
