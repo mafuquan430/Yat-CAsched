@@ -5,12 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yat-CASched · 面向多核实时系统的轻量化缓存感知调度</title>
 <meta name="description" content="Yat-CASched 是一个接入 Linux 6.8 sched_class 框架的缓存感知调度类：同负载下跨核迁移 16.0 次降至 2.2 次，L1 命中率 87.3% 提升至 91.7%，TacleBench 平均轮次用时下降 9.77%。">
-<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mafuquan430.github.io/Yat-CAshed/">
+<meta property="og:title" content="Yat-CASched · 面向多核实时系统的轻量化缓存感知调度">
+<meta property="og:description" content="接入 Linux 6.8 sched_class 框架的缓存感知调度类：跨核迁移 16.0 次降至 2.2 次，L1 命中率 87.3% 提升至 91.7%。">
+<meta property="og:image" content="https://mafuquan430.github.io/Yat-CAshed/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="hero">
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
   <nav class="nav">
     <span class="brand">Yat&#8209;CASched</span>
     <div class="nav-links">
@@ -24,6 +31,8 @@
   </nav>
 
   <div class="hero-inner">
+    <img class="hero-logo" src="assets/logo.png" width="760" height="396"
+         alt="Yat-CASched：Cache-Aware Shed 项目标识">
     <p class="eyebrow">Linux 6.8 · sched_class · 策略号 8 · 中山大学</p>
     <h1>把缓存亲和性<br>放进调度决策</h1>
     <p class="lede">
@@ -278,5 +287,6 @@
   </div>
 </footer>
 
+<script src="assets/particles.js" defer></script>
 </body>
 </html>
