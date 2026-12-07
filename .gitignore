@@ -120,3 +120,7 @@ report/**/*.out
 
 # 结题材料打包产物（由 make package 生成，可随时重建）
 report/submission/dist/
+
+# 100 MB 的旧版答辩 PPT：文件留在磁盘上（report/ 里可直接打开），
+# 但不再入库——它在历史里已经存在过一次，重复提交只会让仓库更大。
+report/Yat-CAshed.pptx
